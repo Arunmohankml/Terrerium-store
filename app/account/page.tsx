@@ -57,15 +57,11 @@ export default function AccountPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
+    <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-16 space-y-12">
       
       {/* Top Header (Matches AnonVote Admin Top Header) */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-zinc-100">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-zinc-100 text-xs font-semibold text-zinc-700 mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#f87171]" />
-            <span>COLLECTOR DASHBOARD</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
             Account & Living Acquisitions
           </h1>
@@ -94,41 +90,41 @@ export default function AccountPage() {
         </div>
       </div>
 
-      {/* Metrics Row (AnonVote Style) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-[#f4f4f6] rounded-[28px] p-6 border border-zinc-200/60">
-          <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider font-mono">
+      {/* Metrics Row Directly on Page */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+        <div className="pt-5 border-t border-zinc-200/80">
+          <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider font-mono">
             Active Terrariums
           </span>
           <p className="text-3xl sm:text-4xl font-bold text-zinc-950 font-mono tracking-tight mt-2">
             {orders.length > 0 ? orders.length : 1}
           </p>
-          <p className="text-xs text-zinc-400 font-mono mt-1">Biological health: OPTIMAL</p>
+          <p className="text-xs text-zinc-500 font-mono mt-1">Biological health: OPTIMAL</p>
         </div>
 
-        <div className="bg-[#f4f4f6] rounded-[28px] p-6 border border-zinc-200/60">
-          <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider font-mono">
+        <div className="pt-5 border-t border-zinc-200/80">
+          <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider font-mono">
             Live Arrival Guarantee
           </span>
           <p className="text-3xl sm:text-4xl font-bold text-emerald-600 font-mono tracking-tight mt-2">
             ACTIVE
           </p>
-          <p className="text-xs text-zinc-400 font-mono mt-1">100% Weather protected</p>
+          <p className="text-xs text-zinc-500 font-mono mt-1">100% Weather protected</p>
         </div>
 
-        <div className="bg-[#f4f4f6] rounded-[28px] p-6 border border-zinc-200/60">
-          <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider font-mono">
+        <div className="pt-5 border-t border-zinc-200/80">
+          <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider font-mono">
             Botanical Advisory
           </span>
           <p className="text-3xl sm:text-4xl font-bold text-zinc-950 font-mono tracking-tight mt-2">
             UNLIMITED
           </p>
-          <p className="text-xs text-zinc-400 font-mono mt-1">Direct studio messaging</p>
+          <p className="text-xs text-zinc-500 font-mono mt-1">Direct studio messaging</p>
         </div>
       </div>
 
-      {/* Past Orders Audit Ledger Table (Matches AnonVote Ledger) */}
-      <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-zinc-200/60 shadow-xs space-y-6">
+      {/* Past Orders Audit Ledger Table */}
+      <div className="pt-8 border-t border-zinc-200/80 space-y-6">
         <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
           <div>
             <h2 className="text-xl font-bold text-zinc-950 tracking-tight">Order Acquisition History</h2>

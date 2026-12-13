@@ -1,127 +1,174 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
-import { ArrowRight, Compass } from "lucide-react";
+import React, { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { AnimatedButton } from "@/components/AnimatedButton";
 
+interface HeroSlide {
+  image: string;
+  subtitle: string;
+  title: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    image: "/images/banner-owner building a terrerium-2.png",
+    subtitle: "Handcrafted in Bangalore",
+    title: "LIVING GLASS WORLDS",
+    ctaLabel: "SHOP NOW",
+    ctaHref: "/shop",
+  },
+  {
+    image: "/images/hpbgimgscards/5.png",
+    subtitle: "Self-Sustaining Rain Cycle",
+    title: "CLOSED TERRARIUMS",
+    ctaLabel: "EXPLORE COLLECTION",
+    ctaHref: "/shop?category=Terrariums",
+  },
+  {
+    image: "/images/banner-owner sitting near a terrerium-2.png",
+    subtitle: "Designed for Your Space",
+    title: "CUSTOM BIOTOPE STUDIO",
+    ctaLabel: "BUILD YOUR OWN",
+    ctaHref: "/build",
+  },
+  {
+    image: "/images/hpbgimgscards/4.png",
+    subtitle: "Zero Wild Harvesting",
+    title: "LAB-GROWN MOSS & FLORA",
+    ctaLabel: "OUR STORY",
+    ctaHref: "/about",
+  },
+];
+
 export const HeroSection: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.defaultMuted = true;
-    video.muted = true;
-    video.playbackRate = 0.85;
-
-    const startPlayback = () => {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Fallback for strict browser autoplay policies
-        });
-      }
-    };
-
-    startPlayback();
-    video.addEventListener("canplay", startPlayback);
-    video.addEventListener("loadedmetadata", startPlayback);
-
-    return () => {
-      video.removeEventListener("canplay", startPlayback);
-      video.removeEventListener("loadedmetadata", startPlayback);
-    };
+  const goNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
   }, []);
 
+  const goPrev = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(goNext, 5500);
+    return () => clearInterval(timer);
+  }, [goNext, currentIndex]);
+
+  const activeSlide = HERO_SLIDES[currentIndex];
+
   return (
-    <section className="relative w-full overflow-hidden h-[calc(100vh-5rem)] min-h-[560px] max-h-[880px] flex flex-col justify-center items-center py-6 sm:py-8 px-4">
-      
-      {/* ============================================================ */}
-      {/* BACKGROUND VIDEO: Ultra-Smooth Terrarium Crafting Video      */}
-      {/* ============================================================ */}
-      <div 
-        className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0" 
-        aria-hidden="true"
+    <section className="relative w-full h-screen min-h-[560px] overflow-hidden bg-zinc-900 select-none">
+      {/* Horizontal Sliding Photo Track */}
+      <div
+        className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        style={{ transform: `translate3d(-${currentIndex * 100}%, 0, 0)` }}
       >
-        {/* Hardware-accelerated Video Layer with Feathered CSS Mask */}
-        <div 
-          className="absolute inset-0 opacity-[0.38] sm:opacity-[0.44] transition-opacity duration-700 ease-out"
-          style={{
-            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.9) 10%, rgba(0,0,0,1) 45%, rgba(0,0,0,0.9) 85%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.9) 10%, rgba(0,0,0,1) 45%, rgba(0,0,0,0.9) 85%, transparent 100%)",
-          }}
-        >
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            disableRemotePlayback
-            className="w-full h-full object-cover object-center transform-gpu will-change-transform scale-[1.03]"
-          >
-            <source src="/videos/makingvideo1.mp4" type="video/mp4" />
-            <source src="/videos/makingvideo2.mp4" type="video/mp4" />
-            <source src="/images/herohomepage.mp4" type="video/mp4" />
-          </video>
-        </div>
-
-        {/* Top Smooth Gradient Fade (Seamless into White Navbar) */}
-        <div className="absolute top-0 inset-x-0 h-20 sm:h-28 bg-gradient-to-b from-white via-white/70 to-transparent pointer-events-none z-10" />
-
-        {/* Bottom Smooth Gradient Fade (Seamless into White Content Canvas) */}
-        <div className="absolute bottom-0 inset-x-0 h-24 sm:h-36 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none z-10" />
-      </div>
-
-      {/* ============================================================ */}
-      {/* FOREGROUND HERO CONTENT (Fits Fully In Viewport)            */}
-      {/* ============================================================ */}
-      <div className="relative z-20 max-w-4xl mx-auto text-center space-y-5 sm:space-y-6 md:space-y-7">
-        
-        {/* Top Pill Tag (AnonVote Signature Style) */}
-        <div>
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-zinc-50/90 backdrop-blur-xs border border-zinc-200/80 text-[12px] sm:text-[13px] font-medium text-zinc-600 shadow-2xs">
-            <span className="w-2 h-2 rounded-xs bg-[#f87171]" />
-            <span className="tracking-wide uppercase font-semibold text-xs">BIOPHILIC LIVING ECOSYSTEMS</span>
+        {HERO_SLIDES.map((slide, idx) => (
+          <div key={slide.image} className="relative w-full h-full flex-shrink-0">
+            <Image
+              src={slide.image}
+              alt={slide.title}
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
           </div>
-        </div>
-
-        {/* Hero Main Heading */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-zinc-950 leading-[1.08] max-w-3xl mx-auto drop-shadow-xs">
-          A little piece of nature, for your space.
-        </h1>
-
-        {/* Subtitle */}
-        <p className="text-base sm:text-lg md:text-xl text-zinc-500 font-normal max-w-2xl mx-auto leading-relaxed">
-          Handmade terrariums, moss gardens and little aquatic worlds. Made with care to bring a bit of green into your everyday life.
-        </p>
-
-        {/* Quick CTAs with Cursor-Origin Expanding Animation */}
-        <div className="pt-2 sm:pt-3 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-          <AnimatedButton
-            href="/shop"
-            variant="dark"
-            className="px-7 sm:px-8 py-3.5 rounded-xl text-sm sm:text-[15px] font-medium shadow-sm"
-          >
-            <span>Explore Living Collection</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-          </AnimatedButton>
-
-          <AnimatedButton
-            href="/build"
-            variant="light"
-            className="px-6 sm:px-7 py-3.5 rounded-xl text-sm sm:text-[15px] font-medium shadow-sm hover:shadow-md"
-          >
-            <Compass className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
-            <span>Launch Custom Studio Builder</span>
-          </AnimatedButton>
-        </div>
-
+        ))}
       </div>
 
+      {/* Left-Side Scrim for High-Contrast Text Legibility */}
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-black/10 z-10 pointer-events-none"
+        aria-hidden="true"
+      />
+      {/* Top Scrim for Transparent Resting Navbar */}
+      <div
+        className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-black/50 to-transparent z-10 pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Left-Aligned Overlay Text & CTA */}
+      <div className="absolute inset-0 z-20 pointer-events-none">
+        <div className="h-full w-full max-w-[1720px] mx-auto px-14 sm:px-20 lg:px-24 flex items-center pt-10">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeSlide.title}
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 16 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-xl space-y-3 sm:space-y-4 pointer-events-auto"
+            >
+              <p className="text-xs sm:text-sm md:text-base font-medium text-white/90 tracking-wide">
+                {activeSlide.subtitle}
+              </p>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.06] drop-shadow-sm">
+                {activeSlide.title}
+              </h1>
+
+              <div className="pt-2">
+                <AnimatedButton
+                  href={activeSlide.ctaHref}
+                  variant="light"
+                  className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold !bg-white/95 hover:!bg-white"
+                >
+                  <span>{activeSlide.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </AnimatedButton>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Left Circular Arrow (Low Opacity Glass) */}
+      <button
+        type="button"
+        onClick={goPrev}
+        aria-label="Previous slide"
+        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 hover:bg-white/60 text-white/85 hover:text-zinc-950 backdrop-blur-xs border border-white/25 flex items-center justify-center transition-all cursor-pointer"
+      >
+        <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+      </button>
+
+      {/* Right Circular Arrow (Low Opacity Glass) */}
+      <button
+        type="button"
+        onClick={goNext}
+        aria-label="Next slide"
+        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 hover:bg-white/60 text-white/85 hover:text-zinc-950 backdrop-blur-xs border border-white/25 flex items-center justify-center transition-all cursor-pointer"
+      >
+        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+      </button>
+
+      {/* Bottom Center Dot Indicators */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === currentIndex;
+          return (
+            <button
+              key={slide.title}
+              type="button"
+              onClick={() => setCurrentIndex(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`rounded-full transition-all cursor-pointer ${
+                isActive
+                  ? "w-2.5 h-2.5 bg-white shadow-xs"
+                  : "w-2 h-2 border border-white/80 bg-transparent hover:bg-white/40"
+              }`}
+            />
+          );
+        })}
+      </div>
     </section>
   );
 };

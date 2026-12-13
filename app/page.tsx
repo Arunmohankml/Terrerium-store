@@ -10,7 +10,7 @@ import { StudioReviewsSection } from "@/components/StudioReviewsSection";
 
 export default function Home() {
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16">
+    <div className="space-y-4 sm:space-y-6 pb-4">
       {/* 1. Hero Section (Matches AnonVote Hero) */}
       <HeroSection />
 

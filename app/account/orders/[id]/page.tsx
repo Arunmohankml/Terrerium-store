@@ -63,7 +63,7 @@ export default function OrderDetailPage() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+      <div className="max-w-[1720px] mx-auto px-4 py-24 text-center">
         <p className="text-sm font-mono text-zinc-400">Loading order dispatch records...</p>
       </div>
     );
@@ -91,7 +91,7 @@ export default function OrderDetailPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
+    <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
       
       {/* Back button */}
       <div>

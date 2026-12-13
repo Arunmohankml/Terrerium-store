@@ -32,7 +32,8 @@ export default function OrderSuccessPage() {
   }, []);
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-8">
+    <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
+      <div className="max-w-3xl mx-auto space-y-8">
       
       {/* Main Success Bento Card */}
       <div className="bg-[#f4f4f6] rounded-[32px] p-8 sm:p-12 border border-zinc-200/60 text-center space-y-6 shadow-sm">
@@ -124,6 +125,7 @@ export default function OrderSuccessPage() {
           </Link>
         </div>
 
+      </div>
       </div>
 
     </div>

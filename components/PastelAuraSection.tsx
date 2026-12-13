@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ArrowRight, Check, Sliders, Droplets, Sun, Layers, ShoppingBag } from "lucide-react";
+import { Check, ShoppingBag, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LOCAL_CATALOG, StoreProduct } from "@/lib/catalog";
 import { resolveImageAsset } from "@/lib/assets";
@@ -43,105 +43,51 @@ export const PastelAuraSection: React.FC = () => {
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const handleQuickPreset = (preset: "Desk" | "LowLight" | "Statement") => {
-    if (preset === "Desk") {
-      setSelectedRoom("Office Desk");
-      setSelectedLight("Bright Indirect");
-      setSelectedCare("Beginner");
-    } else if (preset === "LowLight") {
-      setSelectedRoom("Bedroom");
-      setSelectedLight("Low Ambient");
-      setSelectedCare("Easy");
-    } else {
-      setSelectedRoom("Living Room");
-      setSelectedLight("Bright Indirect");
-      setSelectedCare("Moderate");
-    }
-  };
-
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-12 border-t border-b border-zinc-100">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
-        {/* Left Column: Context & Explanations (Matches AnonVote Left Column) */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-6 py-6">
-          <div className="space-y-4">
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-zinc-100 text-xs font-semibold uppercase tracking-wider text-zinc-700">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f87171]" />
-              <span>STUDIO SPECIMEN MATCHER</span>
-            </div>
+        {/* Left Column: Centered Heading, Subtext & CTA */}
+        <div className="lg:col-span-6 flex flex-col items-center text-center space-y-4">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight leading-tight max-w-lg">
+            Find the right living ecosystem for your room
+          </h2>
 
-            <h2 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight leading-tight">
-              Find the right living ecosystem for your room
-            </h2>
+          <p className="text-sm sm:text-base text-zinc-500 leading-relaxed font-normal max-w-md">
+            Pick your placement, natural light, and care preference to match with a vessel built to thrive in your space.
+          </p>
 
-            <p className="text-base text-zinc-600 leading-relaxed font-normal">
-              Every room has its own light and temperature. Select your placement location and natural light below to discover a handcrafted specimen that will flourish effortlessly in your space.
-            </p>
-          </div>
-
-          {/* Quick Preset Helper Pills (AnonVote Signature Helper Pills) */}
-          <div className="p-5 rounded-2xl bg-[#f4f4f6] border border-zinc-200 space-y-3">
-            <p className="text-xs font-semibold text-zinc-700 uppercase tracking-wider">
-              Quick Environment Presets:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <AnimatedButton
-                onClick={() => handleQuickPreset("Desk")}
-                variant="white"
-                className="px-3 py-1.5 rounded-lg text-xs font-mono font-bold shadow-2xs"
-              >
-                Desk Glow (Beginner)
-              </AnimatedButton>
-              <AnimatedButton
-                onClick={() => handleQuickPreset("LowLight")}
-                variant="white"
-                className="px-3 py-1.5 rounded-lg text-xs font-mono font-bold shadow-2xs"
-              >
-                Low-Light Sanctuary
-              </AnimatedButton>
-              <AnimatedButton
-                onClick={() => handleQuickPreset("Statement")}
-                variant="white"
-                className="px-3 py-1.5 rounded-lg text-xs font-mono font-bold shadow-2xs"
-              >
-                Statement Centerpiece
-              </AnimatedButton>
-            </div>
-          </div>
-
-          <div className="text-xs text-zinc-500 flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span>Tested & verified by studio botanical craftsmen</span>
+          <div className="pt-2">
+            <AnimatedButton
+              href="/shop"
+              variant="light"
+              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold"
+            >
+              <span>Browse All Specimens</span>
+              <ArrowRight className="w-4 h-4" />
+            </AnimatedButton>
           </div>
         </div>
 
-        {/* Right Column: Pastel Aura Canvas (AnonVote Exact Signature Mesh) */}
-        <div className="lg:col-span-7 pastel-aura-canvas rounded-[32px] p-6 sm:p-10 flex items-center justify-center min-h-[460px] shadow-sm">
-          
-          {/* FLOATING CARD */}
-          <div className="bg-white rounded-[24px] p-6 sm:p-8 w-full max-w-lg shadow-xl shadow-zinc-900/5 space-y-6 border border-white/60">
-            <div className="flex items-center justify-between pb-4 border-b border-zinc-100">
-              <div>
-                <h3 className="text-xl font-bold text-zinc-900 tracking-tight">
-                  Biotope Matcher
-                </h3>
-                <p className="text-xs text-zinc-500 mt-0.5">
-                  Real-time environmental calibration
-                </p>
-              </div>
-              <div className="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-800">
-                <Sliders className="w-4 h-4" />
-              </div>
+        {/* Right Column: Clean Minimal Biotope Matcher */}
+        <div className="lg:col-span-6 flex justify-center">
+          <div className="w-full max-w-xl bg-white rounded-[24px] p-6 sm:p-8 border-2 border-zinc-950 space-y-6">
+            <div className="pb-4 border-b border-zinc-100">
+              <h3 className="text-lg sm:text-xl font-semibold text-zinc-950 tracking-tight">
+                Ecosystem Matcher
+              </h3>
+              <p className="text-xs text-zinc-500 mt-0.5">
+                Select your environment to see the best match.
+              </p>
             </div>
 
-            {/* Form selectors with Sliding Background Box */}
+            {/* Selectors */}
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-1.5 font-mono">
-                  1. Placement Location
+                <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">
+                  Placement
                 </label>
-                <div className="p-1 bg-[#f4f4f6] rounded-2xl border border-zinc-200/80 grid grid-cols-3 relative">
+                <div className="p-1 bg-zinc-50 rounded-xl border border-zinc-200/70 grid grid-cols-3 relative">
                   {["Office Desk", "Bedroom", "Living Room"].map((rm) => {
                     const isSelected = selectedRoom === rm;
                     return (
@@ -149,18 +95,18 @@ export const PastelAuraSection: React.FC = () => {
                         key={rm}
                         type="button"
                         onClick={() => setSelectedRoom(rm)}
-                        className="relative py-2.5 px-2 rounded-xl text-xs font-semibold text-center cursor-pointer select-none transition-colors"
+                        className="relative py-2 px-2 rounded-lg text-xs font-medium text-center cursor-pointer select-none transition-colors"
                       >
                         {isSelected && (
                           <motion.div
                             layoutId="activeRoomBg"
-                            className="absolute inset-0 bg-[#18181b] rounded-xl shadow-xs"
+                            className="absolute inset-0 bg-[#18181b] rounded-lg"
                             transition={{ type: "spring", stiffness: 450, damping: 35 }}
                           />
                         )}
                         <span
                           className={`relative z-10 block truncate transition-colors duration-200 ${
-                            isSelected ? "text-white font-bold" : "text-zinc-600 hover:text-zinc-950"
+                            isSelected ? "text-white font-semibold" : "text-zinc-600 hover:text-zinc-950"
                           }`}
                         >
                           {rm}
@@ -172,10 +118,10 @@ export const PastelAuraSection: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-1.5 font-mono">
-                  2. Light Exposure
+                <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">
+                  Light Exposure
                 </label>
-                <div className="p-1 bg-[#f4f4f6] rounded-2xl border border-zinc-200/80 grid grid-cols-3 relative">
+                <div className="p-1 bg-zinc-50 rounded-xl border border-zinc-200/70 grid grid-cols-3 relative">
                   {["Bright Indirect", "Low Ambient", "Direct Window"].map((lt) => {
                     const isSelected = selectedLight === lt;
                     return (
@@ -183,18 +129,18 @@ export const PastelAuraSection: React.FC = () => {
                         key={lt}
                         type="button"
                         onClick={() => setSelectedLight(lt)}
-                        className="relative py-2.5 px-2 rounded-xl text-xs font-semibold text-center cursor-pointer select-none transition-colors"
+                        className="relative py-2 px-2 rounded-lg text-xs font-medium text-center cursor-pointer select-none transition-colors"
                       >
                         {isSelected && (
                           <motion.div
                             layoutId="activeLightBg"
-                            className="absolute inset-0 bg-[#18181b] rounded-xl shadow-xs"
+                            className="absolute inset-0 bg-[#18181b] rounded-lg"
                             transition={{ type: "spring", stiffness: 450, damping: 35 }}
                           />
                         )}
                         <span
                           className={`relative z-10 block truncate transition-colors duration-200 ${
-                            isSelected ? "text-white font-bold" : "text-zinc-600 hover:text-zinc-950"
+                            isSelected ? "text-white font-semibold" : "text-zinc-600 hover:text-zinc-950"
                           }`}
                         >
                           {lt}
@@ -206,10 +152,10 @@ export const PastelAuraSection: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-1.5 font-mono">
-                  3. Care Experience
+                <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">
+                  Care Level
                 </label>
-                <div className="p-1 bg-[#f4f4f6] rounded-2xl border border-zinc-200/80 grid grid-cols-3 relative">
+                <div className="p-1 bg-zinc-50 rounded-xl border border-zinc-200/70 grid grid-cols-3 relative">
                   {["Beginner", "Easy", "Moderate"].map((cr) => {
                     const isSelected = selectedCare === cr;
                     return (
@@ -217,18 +163,18 @@ export const PastelAuraSection: React.FC = () => {
                         key={cr}
                         type="button"
                         onClick={() => setSelectedCare(cr)}
-                        className="relative py-2.5 px-2 rounded-xl text-xs font-semibold text-center cursor-pointer select-none transition-colors"
+                        className="relative py-2 px-2 rounded-lg text-xs font-medium text-center cursor-pointer select-none transition-colors"
                       >
                         {isSelected && (
                           <motion.div
                             layoutId="activeCareBg"
-                            className="absolute inset-0 bg-[#18181b] rounded-xl shadow-xs"
+                            className="absolute inset-0 bg-[#18181b] rounded-lg"
                             transition={{ type: "spring", stiffness: 450, damping: 35 }}
                           />
                         )}
                         <span
                           className={`relative z-10 block truncate transition-colors duration-200 ${
-                            isSelected ? "text-white font-bold" : "text-zinc-600 hover:text-zinc-950"
+                            isSelected ? "text-white font-semibold" : "text-zinc-600 hover:text-zinc-950"
                           }`}
                         >
                           {cr}
@@ -240,61 +186,59 @@ export const PastelAuraSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Recommendation Match Result Box with Smooth Transition */}
+            {/* Matched Specimen Row */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={matchedProduct.id}
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
-                className="bg-[#f4f4f6] rounded-2xl p-4 border border-zinc-200/80 flex items-center space-x-4 shadow-2xs"
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+                className="pt-4 border-t border-zinc-100 flex items-center justify-between gap-4"
               >
-                <div className="w-16 h-16 rounded-xl overflow-hidden relative bg-white border border-zinc-200/60 flex-shrink-0">
-                  <Image
-                    src={resolveImageAsset(matchedProduct.image_url)}
-                    alt={matchedProduct.name}
-                    fill
-                    sizes="64px"
-                    className="object-cover"
-                  />
-                </div>
+                <Link
+                  href={`/shop/${matchedProduct.id}`}
+                  className="flex items-center space-x-3.5 min-w-0 group"
+                >
+                  <div className="w-14 h-14 rounded-xl overflow-hidden relative bg-zinc-100 flex-shrink-0">
+                    <Image
+                      src={resolveImageAsset(matchedProduct.image_url)}
+                      alt={matchedProduct.name}
+                      fill
+                      sizes="56px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium text-zinc-400">Recommended Match</p>
+                    <h4 className="text-sm font-semibold text-zinc-950 truncate group-hover:text-zinc-600 transition-colors">
+                      {matchedProduct.name}
+                    </h4>
+                  </div>
+                </Link>
 
-                <div className="flex-1 min-w-0 space-y-1">
-                  <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wide">
-                    IDEAL ROOM MATCH
-                  </span>
-                  <h4 className="text-sm font-bold text-zinc-950 truncate">{matchedProduct.name}</h4>
-                  <p className="text-xs font-bold text-zinc-900">
-                    ₹{matchedProduct.price.toLocaleString("en-IN")}
-                  </p>
-                </div>
+                {added ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white flex items-center space-x-1.5 flex-shrink-0 cursor-default"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Added</span>
+                  </button>
+                ) : (
+                  <AnimatedButton
+                    onClick={handleQuickAdd}
+                    variant="dark"
+                    className="px-4 py-2.5 rounded-xl text-xs font-semibold flex-shrink-0"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span>Add to Bag</span>
+                  </AnimatedButton>
+                )}
               </motion.div>
             </AnimatePresence>
-
-            {/* Action button with cursor-origin animation */}
-            {added ? (
-              <button
-                type="button"
-                disabled
-                className="w-full py-3.5 px-6 rounded-xl text-[14px] font-semibold bg-emerald-600 text-white shadow-xs flex items-center justify-center space-x-2 cursor-default transition-all"
-              >
-                <Check className="w-4 h-4" />
-                <span>Added Recommended Specimen!</span>
-              </button>
-            ) : (
-              <AnimatedButton
-                onClick={handleQuickAdd}
-                variant="dark"
-                className="w-full py-3.5 px-6 rounded-xl text-[14px] font-semibold"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Add Matched Specimen to Cart</span>
-              </AnimatedButton>
-            )}
-
           </div>
-
         </div>
 
       </div>

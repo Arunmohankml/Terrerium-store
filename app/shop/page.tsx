@@ -103,7 +103,7 @@ function ShopContent() {
   }, [selectedCategory, selectedCare, inStockOnly, search]);
 
   return (
-    <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4 pb-12 space-y-5 sm:space-y-6">
+    <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 sm:pt-8 pb-14 space-y-5 sm:space-y-6">
       
       {/* Top Header */}
       <div className="pb-4 sm:pb-5 border-b border-zinc-100 space-y-1 sm:space-y-1.5">
@@ -111,13 +111,13 @@ function ShopContent() {
           Store Catalog & Living Specimens
         </h1>
         <p className="text-xs sm:text-sm text-zinc-500 font-normal">
-          Browse our living collections, self-sustaining moss jars, and tabletop aquascapes.
+          Browse our handcrafted moss jars, closed terrariums, and tabletop aquascapes.
         </p>
       </div>
 
       {/* Sticky Search & Sort Top Bar */}
-      <div className="sticky top-20 z-30 bg-white/95 backdrop-blur-md -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 border-b border-zinc-200/70 shadow-2xs transition-all">
-        <div className="max-w-[1680px] mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="sticky top-14 z-30 bg-white/95 backdrop-blur-md -mx-5 sm:-mx-8 lg:-mx-12 px-5 sm:px-8 lg:px-12 py-3 border-b border-zinc-200/70 shadow-2xs transition-all">
+        <div className="max-w-[1720px] mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           
           {/* Search Input (Left/Center) */}
           <div className="relative flex-1">
@@ -195,10 +195,10 @@ function ShopContent() {
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start pt-2">
         
         {/* ======================================================== */}
-        {/* LEFT FILTER SIDEBAR (Desktop - Sticky)                   */}
+        {/* LEFT FILTER SIDEBAR (Desktop - Sticky, Borderless)         */}
         {/* ======================================================== */}
-        <aside className="hidden lg:block lg:w-64 xl:w-72 flex-shrink-0 sticky top-[148px] self-start space-y-5">
-          <div className="bg-[#f4f4f6] rounded-[28px] p-5 border border-zinc-200/70 shadow-2xs space-y-6">
+        <aside className="hidden lg:block lg:w-60 xl:w-64 flex-shrink-0 sticky top-[116px] self-start space-y-5 pr-4 border-r border-zinc-100">
+          <div className="space-y-6">
             
             {/* Sidebar Title & Clear Button */}
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200/60">
@@ -402,7 +402,7 @@ function ShopContent() {
 
           {/* Products Grid */}
           {filteredProducts.length === 0 ? (
-            <div className="bg-[#f4f4f6] rounded-[32px] p-12 text-center border border-zinc-200/60 space-y-4 max-w-xl mx-auto my-12">
+            <div className="py-12 text-center space-y-4 max-w-md mx-auto my-12">
               <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-zinc-400 mx-auto shadow-xs">
                 <Filter className="w-6 h-6" />
               </div>
@@ -421,7 +421,7 @@ function ShopContent() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -572,7 +572,7 @@ function ShopContent() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen max-w-[1680px] mx-auto px-4 py-12 text-zinc-400 font-mono text-xs">Loading Catalog...</div>}>
+    <Suspense fallback={<div className="min-h-screen max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-12 text-zinc-400 font-mono text-xs">Loading Catalog...</div>}>
       <ShopContent />
     </Suspense>
   );

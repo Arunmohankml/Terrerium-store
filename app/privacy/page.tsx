@@ -6,7 +6,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
+    <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-16 space-y-10">
       <Link
         href="/"
         className="inline-flex items-center space-x-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition-colors"
@@ -15,18 +15,14 @@ export default function PrivacyPage() {
         <span>Return to Home</span>
       </Link>
 
-      <div className="space-y-3 pb-6 border-b border-zinc-100">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-zinc-100 text-xs font-semibold text-zinc-700">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-          <span>DATA INTEGRITY</span>
-        </div>
+      <div className="space-y-2 pb-6 border-b border-zinc-100">
         <h1 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
           Privacy & Collector Data Policy
         </h1>
         <p className="text-sm text-zinc-500">Last updated: October 2026</p>
       </div>
 
-      <div className="bg-[#f4f4f6] rounded-[32px] p-8 sm:p-12 border border-zinc-200/60 space-y-8 text-sm text-zinc-600 leading-relaxed font-normal">
+      <div className="max-w-3xl space-y-8 text-sm text-zinc-600 leading-relaxed font-normal">
         <div className="space-y-2">
           <h2 className="text-lg font-bold text-zinc-950">1. Information Collection</h2>
           <p>

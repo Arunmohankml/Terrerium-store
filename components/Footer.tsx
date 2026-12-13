@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { AnimatedButton } from "@/components/AnimatedButton";
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -21,127 +20,141 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-zinc-100 bg-[#fafafa] text-zinc-600 transition-colors">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-16">
-        
-        {/* Top Newsletter & Studio Dispatch Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-[32px] p-8 sm:p-12 border border-zinc-200/60 shadow-xs">
-          <div className="lg:col-span-7 space-y-3">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-zinc-100 text-xs font-semibold text-zinc-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f87171]" />
-              <span>STUDIO DISPATCH</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
-              Curated botanical drops & seasonal terrarium releases
-            </h3>
-            <p className="text-sm text-zinc-500 font-normal leading-relaxed max-w-xl">
-              Subscribe for first access to one-of-a-kind moss compositions, rare tropical flora specimens, and biological maintenance advice.
-            </p>
-          </div>
-
-          <div className="lg:col-span-5">
-            {subscribed ? (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center space-x-2">
-                <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Thank you! You are on our private studio drop list.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="space-y-3">
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    className="flex-1 bg-[#f4f4f6] border border-zinc-200 rounded-xl px-4 py-3 text-sm font-medium text-zinc-900 focus:outline-none focus:bg-white focus:border-zinc-900 transition-all"
-                    required
-                  />
-                  <AnimatedButton
-                    type="submit"
-                    variant="dark"
-                    className="px-6 py-3 rounded-xl text-sm font-semibold shadow-xs flex-shrink-0"
-                  >
-                    <span>Subscribe</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                  </AnimatedButton>
-                </div>
-                <p className="text-[11px] text-zinc-400">
-                  Zero spam. We respect your inbox privacy like we respect closed ecosystems.
-                </p>
-              </form>
-            )}
-          </div>
-        </div>
-
-        {/* Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pt-4">
+    <div className="bg-white pt-4">
+      <footer className="bg-[#111113] text-zinc-400 rounded-t-[36px] sm:rounded-t-[48px] overflow-hidden">
+        <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-12">
           
-          {/* Brand Info */}
-          <div className="col-span-2 space-y-4">
-            <Link href="/" className="flex items-center space-x-3 group select-none">
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-                <Image
-                  src="/logo.png"
-                  alt="AquaTerra Logo"
-                  width={44}
-                  height={44}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="flex items-center space-x-2">
-                <span className="font-bold text-xl tracking-tight text-zinc-900">AquaTerra</span>
-                <span className="text-[11px] font-semibold text-zinc-400 bg-zinc-100 px-2 py-0.5 rounded-full">STUDIO</span>
-              </div>
-            </Link>
+          {/* Main Multi-Column Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-8 lg:gap-10">
+            
+            {/* Brand Info */}
+            <div className="col-span-2 md:col-span-4 lg:col-span-3 space-y-4">
+              <Link href="/" className="flex items-center space-x-2.5 group select-none">
+                <div className="relative w-9 h-9 rounded-full bg-white/95 p-0.5 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                  <Image
+                    src="/logo.png"
+                    alt="AquaTerra Logo"
+                    width={36}
+                    height={36}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="font-bold text-lg tracking-tight text-white">AquaTerra</span>
+                  <span className="text-[10px] font-semibold text-zinc-300 bg-zinc-800 px-2 py-0.5 rounded-full">
+                    STUDIO
+                  </span>
+                </div>
+              </Link>
 
-            <p className="text-xs text-zinc-500 leading-relaxed max-w-sm">
-              Artisanal living biotope vessels, closed terrariums, and freshwater micro-landscapes. Handcrafted in our laboratory studio and shipped across India with guaranteed live arrival.
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xs">
+                Handcrafted closed terrariums and tabletop ecosystems built in our Bangalore studio and shipped across India.
+              </p>
+            </div>
+
+            {/* Collections */}
+            <div className="lg:col-span-2 space-y-3.5 text-xs sm:text-[13px]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-white">
+                Collections
+              </p>
+              <ul className="space-y-2.5">
+                <li><Link href="/shop?category=Terrariums" className="hover:text-white transition-colors">Closed Terrariums</Link></li>
+                <li><Link href="/shop?category=Aquascape%20Kits" className="hover:text-white transition-colors">Aquascape Kits</Link></li>
+                <li><Link href="/shop?category=Aquatic%20Plants" className="hover:text-white transition-colors">Aquatic Plants</Link></li>
+                <li><Link href="/build" className="hover:text-white transition-colors">Custom Builder</Link></li>
+                <li><Link href="/shop" className="hover:text-white transition-colors">All Specimens</Link></li>
+              </ul>
+            </div>
+
+            {/* Studio */}
+            <div className="lg:col-span-2 space-y-3.5 text-xs sm:text-[13px]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-white">
+                Studio
+              </p>
+              <ul className="space-y-2.5">
+                <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
+                <li><Link href="/projects" className="hover:text-white transition-colors">Past Projects</Link></li>
+                <li><Link href="/blogs" className="hover:text-white transition-colors">Blogs</Link></li>
+                <li><Link href="/guide" className="hover:text-white transition-colors">Care Guide</Link></li>
+                <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+              </ul>
+            </div>
+
+            {/* Guides & Policies */}
+            <div className="lg:col-span-2 space-y-3.5 text-xs sm:text-[13px]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-white">
+                Policies
+              </p>
+              <ul className="space-y-2.5">
+                <li><Link href="/returns" className="hover:text-white transition-colors">Live Arrival Guarantee</Link></li>
+                <li><Link href="/returns" className="hover:text-white transition-colors">Safe Glass Packaging</Link></li>
+                <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/account" className="hover:text-white transition-colors">Order History</Link></li>
+                <li><Link href="/contact" className="hover:text-white transition-colors">Help &amp; FAQ</Link></li>
+              </ul>
+            </div>
+
+            {/* Newsletter & Contact Details (Right Column) */}
+            <div className="col-span-2 md:col-span-4 lg:col-span-3 space-y-6">
+              <div className="space-y-3">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-white">
+                  Subscribe to Newsletter
+                </p>
+
+                {subscribed ? (
+                  <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-medium flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <span>Subscribed to our studio drop list.</span>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubscribe} className="space-y-2">
+                    <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden focus-within:border-zinc-500 transition-colors">
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Enter your email address"
+                        className="flex-1 bg-transparent px-4 py-3 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                        required
+                      />
+                      <button
+                        type="submit"
+                        aria-label="Subscribe"
+                        className="px-4 py-3 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                      >
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <p className="text-[11px] text-zinc-500">
+                      Seasonal terrarium drops &amp; studio notes. Zero spam.
+                    </p>
+                  </form>
+                )}
+              </div>
+
+              <div className="space-y-1.5 text-xs text-zinc-400 pt-2 border-t border-zinc-800/80">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-white pb-1">
+                  Contact Us
+                </p>
+                <p className="font-mono text-zinc-300">+91 91234 56789</p>
+                <p>Mon – Sat · 10:00 AM – 7:00 PM IST</p>
+                <p className="text-zinc-300">care@aquaterra.in</p>
+                <p className="text-zinc-500">Koramangala 4th Block, Bangalore</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+            <p>© 2026 AquaTerra Living Ecosystems Studio. All rights reserved.</p>
+            <p className="font-mono text-[11px] text-zinc-500">
+              India · UPI &amp; Cash on Delivery
             </p>
           </div>
 
-          {/* Shop */}
-          <div className="space-y-3 text-xs">
-            <p className="font-bold uppercase tracking-wider text-zinc-900">Collections</p>
-            <ul className="space-y-2 text-zinc-500">
-              <li><Link href="/shop" className="hover:text-zinc-900 transition-colors">Closed Terrariums</Link></li>
-              <li><Link href="/shop?category=Aquascape%20Kits" className="hover:text-zinc-900 transition-colors">Aquascape Kits</Link></li>
-              <li><Link href="/shop?category=Aquatic%20Plants" className="hover:text-zinc-900 transition-colors">Living Aquatic Plants</Link></li>
-              <li><Link href="/shop" className="hover:text-zinc-900 transition-colors">Studio Jars & Cloches</Link></li>
-              <li><Link href="/build" className="hover:text-zinc-900 transition-colors">Custom Biotope Builder</Link></li>
-            </ul>
-          </div>
-
-          {/* Care & Guides */}
-          <div className="space-y-3 text-xs">
-            <p className="font-bold uppercase tracking-wider text-zinc-900">Care & Studio</p>
-            <ul className="space-y-2 text-zinc-500">
-              <li><Link href="/guide" className="hover:text-zinc-900 transition-colors">Field Guides & Manuals</Link></li>
-              <li><Link href="/guide" className="hover:text-zinc-900 transition-colors">Terrarium & Fish Care</Link></li>
-              <li><Link href="/about" className="hover:text-zinc-900 transition-colors">Craftsmanship & Botany</Link></li>
-              <li><Link href="/contact" className="hover:text-zinc-900 transition-colors">Studio Consultations</Link></li>
-              <li><Link href="/account" className="hover:text-zinc-900 transition-colors">Order History</Link></li>
-            </ul>
-          </div>
-
-          {/* Legal / Policy */}
-          <div className="space-y-3 text-xs">
-            <p className="font-bold uppercase tracking-wider text-zinc-900">Confidence</p>
-            <ul className="space-y-2 text-zinc-500">
-              <li><Link href="/returns" className="hover:text-zinc-900 transition-colors">Live Arrival Guarantee</Link></li>
-              <li><Link href="/privacy" className="hover:text-zinc-900 transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/returns" className="hover:text-zinc-900 transition-colors">Safe Glass Packaging</Link></li>
-              <li><Link href="/contact" className="hover:text-zinc-900 transition-colors">Help & FAQ</Link></li>
-            </ul>
-          </div>
-
         </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-zinc-200/60 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 gap-4">
-          <p>© 2026 AquaTerra Living Ecosystems Studio. All rights reserved.</p>
-        </div>
-
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 };

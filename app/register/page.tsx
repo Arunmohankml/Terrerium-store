@@ -38,7 +38,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 flex items-center justify-center">
+    <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 flex items-center justify-center">
       <div className="w-full max-w-lg pastel-aura-canvas rounded-[32px] p-6 sm:p-10 shadow-sm">
         
         <div className="bg-white rounded-[24px] p-8 sm:p-10 w-full shadow-xl shadow-zinc-900/5 space-y-6 border border-white/60">

@@ -74,7 +74,7 @@ export default function CheckoutPage() {
 
   if (!isHydrated) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+      <div className="max-w-[1720px] mx-auto px-4 py-24 text-center">
         <p className="text-sm font-mono text-zinc-400">Loading order checkout...</p>
       </div>
     );
@@ -102,14 +102,10 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
+    <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
       
-      {/* Top Header (AnonVote Style) */}
+      {/* Top Header */}
       <div className="space-y-2 pb-6 border-b border-zinc-100">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-zinc-100 text-xs font-semibold text-zinc-700">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-          <span>SECURE BOTANICAL CHECKOUT</span>
-        </div>
         <h1 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
           Delivery Address & Order Confirmation
         </h1>
@@ -283,7 +279,7 @@ export default function CheckoutPage() {
         </div>
 
         {/* Right Column: Sticky Order Summary */}
-        <div className="lg:col-span-5 bg-white rounded-[32px] p-6 sm:p-8 border border-zinc-200/60 shadow-sm space-y-6 sticky top-28">
+        <div className="lg:col-span-5 bg-white rounded-[32px] p-6 sm:p-8 border border-zinc-200/60 shadow-sm space-y-6 sticky top-20">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
             <h2 className="text-lg font-bold text-zinc-950">Order Summary</h2>
             <span className="text-xs font-mono font-bold text-zinc-500">{cart.length} unique builds</span>

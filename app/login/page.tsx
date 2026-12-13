@@ -132,7 +132,7 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 flex items-center justify-center">
+    <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 flex items-center justify-center">
       <div className="w-full max-w-lg pastel-aura-canvas rounded-[32px] p-6 sm:p-10 shadow-sm">
         
         {/* Floating Auth Card (Matches AnonVote Exact Styling) */}

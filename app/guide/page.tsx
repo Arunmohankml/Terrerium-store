@@ -22,8 +22,11 @@ import {
   HelpCircle,
   ExternalLink,
   ChevronRight,
+  Plus,
+  Minus,
 } from "lucide-react";
 import { TERRARIUM_IMAGES, resolveImageAsset } from "@/lib/assets";
+import { AnimatedButton } from "@/components/AnimatedButton";
 
 interface GuideArticle {
   id: string;
@@ -437,6 +440,7 @@ export default function GuidePage() {
   const [activeCategory, setActiveCategory] = useState<string>("All Guides");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedGuide, setSelectedGuide] = useState<GuideArticle | null>(null);
+  const [openSignal, setOpenSignal] = useState<number | null>(0);
 
   // Filtered guides based on category and search query
   const filteredGuides = useMemo(() => {
@@ -462,118 +466,54 @@ export default function GuidePage() {
     <div className="min-h-screen bg-white">
       
       {/* ======================================================== */}
-      {/* 1. TOP HEADER BANNER (Light, Clean AnonVote Style)       */}
+      {/* 1. CLEAN EDITORIAL HEADER + INLINE SEARCH & FILTERS      */}
       {/* ======================================================== */}
-      <section className="border-b border-zinc-100/90 py-12 sm:py-16 bg-[#fafafa]/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-zinc-100 text-xs font-semibold text-zinc-700">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>STUDIO FIELD GUIDES & MANUALS</span>
-            </div>
-            
+      <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-zinc-100">
+          <div className="max-w-2xl space-y-2">
             <h1 className="text-3xl sm:text-5xl font-semibold text-zinc-950 tracking-tight leading-tight">
-              Botanical Care, Fish Biotopes & Studio Manuals
+              Care &amp; Studio Guides
             </h1>
-            
             <p className="text-sm sm:text-base text-zinc-500 font-normal leading-relaxed">
-              Step-by-step masterclasses on balancing closed terrarium humidity, cultivating tabletop freshwater aquascapes, caring for micro-cleaners, and glass cleaning protocols.
+              Practical manuals on closed terrarium humidity, tabletop aquascaping, and everyday glass care.
             </p>
           </div>
 
-          {/* Search Bar & Stats Pill */}
-          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            
+          <div className="w-full sm:w-72">
             {/* Search Input */}
-            <div className="relative flex-1 max-w-md">
+            <div className="relative">
               <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search guides, moss tips, fish care, cleaning..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border border-zinc-200/80 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 transition-all shadow-2xs"
+                placeholder="Search guides..."
+                className="w-full pl-9 pr-8 py-2.5 rounded-full bg-zinc-50 border border-zinc-200/80 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-900 transition-all"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
-
-            {/* Total Manuals Counter */}
-            <div className="flex items-center space-x-2 text-xs font-mono text-zinc-500">
-              <span className="px-2.5 py-1 rounded-full bg-white border border-zinc-200/80 font-bold text-zinc-900 shadow-2xs">
-                {GUIDES_DATA.length} Manuals
-              </span>
-              <span>Available in Studio Archive</span>
-            </div>
-
           </div>
-
         </div>
       </section>
 
       {/* ======================================================== */}
-      {/* 2. CATEGORY FILTER PILLS SWITCHER                        */}
-      {/* ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="bg-[#f4f4f6] p-1.5 rounded-full border border-zinc-200/80 inline-flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none shadow-2xs">
-          {CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat;
-            const count =
-              cat === "All Guides"
-                ? GUIDES_DATA.length
-                : GUIDES_DATA.filter((g) => g.category === cat).length;
-
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className="relative px-4 sm:px-5 py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer select-none whitespace-nowrap flex items-center space-x-1.5"
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeGuidePill"
-                    className="absolute inset-0 bg-[#18181b] rounded-full shadow-xs"
-                    transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                  />
-                )}
-                <span
-                  className={`relative z-10 transition-colors ${
-                    isActive ? "text-white font-medium" : "text-zinc-600 hover:text-zinc-950"
-                  }`}
-                >
-                  {cat}
-                </span>
-                <span
-                  className={`relative z-10 text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                    isActive ? "bg-zinc-800 text-zinc-300" : "bg-zinc-200/80 text-zinc-600"
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ======================================================== */}
-      {/* 3. FEATURED SPOTLIGHT HERO GUIDE (When viewing All)      */}
+      {/* 2. FEATURED SPOTLIGHT HERO GUIDE (When viewing All)      */}
       {/* ======================================================== */}
       {activeCategory === "All Guides" && !searchQuery && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <div className="bg-[#f4f4f6] rounded-[32px] p-6 sm:p-10 border border-zinc-200/70 shadow-xs hover:border-zinc-300 transition-all duration-300 group">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 pt-8">
+          <div className="pb-10 border-b border-zinc-200/70 group">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
-              {/* Left Column: Image with Rounded Aspect */}
-              <div className="lg:col-span-5 relative aspect-[4/3] rounded-[24px] overflow-hidden bg-white border border-zinc-200/60 shadow-2xs">
+              {/* Left Column: Clean Rounded Image */}
+              <div className="lg:col-span-5 relative aspect-[4/3] rounded-[24px] overflow-hidden bg-zinc-100">
                 <Image
                   src={resolveImageAsset(heroGuide.image)}
                   alt={heroGuide.title}
@@ -581,60 +521,28 @@ export default function GuidePage() {
                   sizes="(max-width: 768px) 100vw, 40vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3.5 left-3.5 flex items-center space-x-2">
-                  <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-zinc-900 text-[10px] font-bold font-mono uppercase tracking-wider border border-zinc-200/60 shadow-2xs flex items-center space-x-1">
-                    <Sparkles className="w-3 h-3 text-[#f87171]" />
-                    <span>FEATURED MASTERCLASS</span>
-                  </span>
-                </div>
               </div>
 
-              {/* Right Column: Guide Info */}
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex items-center space-x-3 text-xs text-zinc-500 font-mono">
-                  <span className="px-2.5 py-0.5 rounded-md bg-white border border-zinc-200 font-bold text-zinc-800">
-                    {heroGuide.category}
-                  </span>
-                  <span className="flex items-center space-x-1">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{heroGuide.readTime}</span>
-                  </span>
-                  <span>·</span>
-                  <span className="text-emerald-700 font-semibold font-sans">Lab Tested</span>
-                </div>
-
-                <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight leading-snug">
+              {/* Right Column: Centered Editorial Copy */}
+              <div className="lg:col-span-7 flex flex-col items-center text-center space-y-4 px-2 sm:px-6">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight leading-snug max-w-xl">
                   {heroGuide.title}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-zinc-500 leading-relaxed max-w-xl">
                   {heroGuide.excerpt}
                 </p>
 
-                {/* Key Highlights Checklist */}
-                <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {heroGuide.keyTakeaways.slice(0, 4).map((takeaway, idx) => (
-                    <div key={idx} className="flex items-start space-x-2 text-xs text-zinc-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                      <span className="line-clamp-2 leading-tight">{takeaway}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Action CTA */}
-                <div className="pt-4 flex items-center space-x-3">
-                  <button
+                <div className="pt-2">
+                  <AnimatedButton
                     onClick={() => setSelectedGuide(heroGuide)}
-                    className="px-6 py-3 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center space-x-2 cursor-pointer active:scale-[0.98]"
+                    variant="dark"
+                    className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
                   >
                     <span>Read Complete Guide</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <span className="text-[11px] font-mono text-zinc-400">
-                    4 Practical Sections + Troubleshooting
-                  </span>
+                  </AnimatedButton>
                 </div>
-
               </div>
 
             </div>
@@ -643,13 +551,13 @@ export default function GuidePage() {
       )}
 
       {/* ======================================================== */}
-      {/* 4. MAIN GUIDES BLOG GRID (Clean 3-Column Bento Cards)    */}
+      {/* 4. MAIN GUIDES BLOG GRID (Clean Borderless Columns)      */}
       {/* ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
         
         {filteredGuides.length === 0 ? (
-          <div className="bg-[#f4f4f6] rounded-[32px] p-12 text-center border border-zinc-200/60 space-y-4 max-w-md mx-auto">
-            <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto text-zinc-400 shadow-2xs">
+          <div className="py-12 text-center space-y-4 max-w-md mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-zinc-100 flex items-center justify-center mx-auto text-zinc-400">
               <BookOpen className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-zinc-900">No field guides found</h3>
@@ -667,15 +575,16 @@ export default function GuidePage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredGuides.map((guide) => (
               <article
                 key={guide.id}
-                className="bg-[#f4f4f6] rounded-[32px] p-6 sm:p-7 border border-zinc-200/70 shadow-2xs hover:shadow-xs hover:border-zinc-300 transition-all duration-300 flex flex-col justify-between group"
+                onClick={() => setSelectedGuide(guide)}
+                className="flex flex-col justify-between group cursor-pointer space-y-4"
               >
                 <div>
-                  {/* Photo Container */}
-                  <div className="aspect-[16/10] rounded-[22px] overflow-hidden relative bg-white border border-zinc-200/60 shadow-2xs flex-shrink-0">
+                  {/* Clean Photo Directly on Page */}
+                  <div className="aspect-[16/10] rounded-[22px] overflow-hidden relative bg-zinc-100 flex-shrink-0">
                     <Image
                       src={resolveImageAsset(guide.image)}
                       alt={guide.title}
@@ -683,54 +592,17 @@ export default function GuidePage() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-zinc-900 text-[10px] font-bold font-mono uppercase tracking-wider border border-zinc-200/60 shadow-2xs">
-                        {guide.category}
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Metadata Tagline */}
-                  <div className="mt-5 flex items-center space-x-2 text-[11px] font-mono text-zinc-400">
-                    <span className="flex items-center space-x-1">
-                      <Clock className="w-3 h-3 text-zinc-400" />
-                      <span>{guide.readTime}</span>
-                    </span>
-                    <span>·</span>
-                    <span>Studio Protocol</span>
-                  </div>
-
-                  {/* Title & Excerpt */}
-                  <div className="mt-2.5 space-y-2">
-                    <h3 className="text-lg sm:text-xl font-bold text-zinc-950 tracking-tight leading-snug group-hover:text-zinc-800 transition-colors">
+                  {/* Centered Title & Excerpt */}
+                  <div className="mt-4 text-center max-w-sm mx-auto space-y-1.5 px-2">
+                    <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight leading-snug group-hover:text-zinc-600 transition-colors line-clamp-2">
                       {guide.title}
                     </h3>
-                    <p className="text-xs text-zinc-500 leading-relaxed line-clamp-3">
-                      {guide.excerpt}
+                    <p className="text-xs text-zinc-500 leading-relaxed line-clamp-2">
+                      {guide.subtitle}
                     </p>
                   </div>
-
-                  {/* Quick Highlight Pills */}
-                  <div className="mt-4 pt-3.5 border-t border-zinc-200/60 space-y-1.5">
-                    {guide.keyTakeaways.slice(0, 2).map((takeaway, idx) => (
-                      <div key={idx} className="flex items-start space-x-1.5 text-[11px] text-zinc-600">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0 mt-0.5" />
-                        <span className="line-clamp-1">{takeaway}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Bottom Read Action Button */}
-                <div className="mt-6 pt-4 border-t border-zinc-200/60 flex items-center justify-between">
-                  <button
-                    onClick={() => setSelectedGuide(guide)}
-                    className="inline-flex items-center space-x-1.5 text-xs font-bold text-zinc-950 hover:text-emerald-700 transition-colors group-hover:translate-x-0.5 duration-200 cursor-pointer"
-                  >
-                    <span>Read Full Guide</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-[10px] font-mono text-zinc-400">Step-by-step</span>
                 </div>
               </article>
             ))}
@@ -740,79 +612,98 @@ export default function GuidePage() {
       </section>
 
       {/* ======================================================== */}
-      {/* 5. DIAGNOSTIC MATRIX / SIGNAL AUDIT TABLE                */}
+      {/* 5. QUICK TROUBLESHOOTING (Interactive Accordion + Photo) */}
       {/* ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="bg-white rounded-[32px] p-7 sm:p-10 border border-zinc-200/70 shadow-xs space-y-6">
-          
-          <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-zinc-100 text-xs font-semibold text-zinc-700">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f87171]" />
-              <span>DIAGNOSTIC MATRIX</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
-              Troubleshooting Common Signals & Imbalances
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">
-              Quick identification audit for early biological signals before any damage occurs.
-            </p>
-          </div>
+      <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-10 border-t border-zinc-100 space-y-10">
+        <div className="text-center max-w-xl mx-auto space-y-2">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
+            Quick Troubleshooting
+          </h2>
+          <p className="text-xs sm:text-sm text-zinc-500">
+            Select a common signal below to see what causes it and how to restore balance.
+          </p>
+        </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left font-mono text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-zinc-200 text-zinc-400 uppercase text-[10px] font-bold">
-                  <th className="py-3 px-4">Observation / Signal</th>
-                  <th className="py-3 px-4">Root Biological Cause</th>
-                  <th className="py-3 px-4">Corrective Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-100">
-                {DIAGNOSTIC_MATRIX.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-zinc-50 transition-colors">
-                    <td className="py-4 px-4 font-bold text-zinc-900 min-w-[220px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 divide-y divide-zinc-200/80 border-t border-b border-zinc-200/80">
+            {DIAGNOSTIC_MATRIX.map((item, idx) => {
+              const isOpen = openSignal === idx;
+              return (
+                <div key={idx}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenSignal(isOpen ? null : idx)}
+                    className="w-full py-4 flex items-center justify-between text-left gap-4 cursor-pointer group"
+                  >
+                    <span className="text-sm sm:text-base font-semibold text-zinc-950 group-hover:text-zinc-600 transition-colors">
                       {item.signal}
-                    </td>
-                    <td className="py-4 px-4 text-zinc-600 min-w-[200px]">
-                      {item.cause}
-                    </td>
-                    <td className="py-4 px-4 text-emerald-800 font-sans font-medium min-w-[240px]">
-                      {item.fix}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </span>
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-zinc-500 flex-shrink-0" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-zinc-500 flex-shrink-0" />
+                    )}
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-4 space-y-1 text-xs sm:text-sm text-zinc-500 leading-relaxed">
+                          <p>
+                            <span className="font-semibold text-zinc-800">Why:</span> {item.cause}.
+                          </p>
+                          <p>
+                            <span className="font-semibold text-zinc-800">Fix:</span> {item.fix}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
 
+          <div className="lg:col-span-6">
+            <div className="aspect-[16/10] rounded-[24px] overflow-hidden relative bg-zinc-100">
+              <Image
+                src="/images/hpbgimgscards/5.png"
+                alt="Healthy condensation cycle inside glass terrarium"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ======================================================== */}
-      {/* 6. PERSONALIZED BOTANICAL CONSULTATION BANNER            */}
+      {/* 6. CENTERED STUDIO CONSULTATION CTA                      */}
       {/* ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="pastel-aura-canvas rounded-[32px] p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm border border-zinc-200/60">
-          <div className="space-y-2">
-            <div className="inline-flex items-center space-x-1.5 text-xs font-mono font-bold text-zinc-700">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>DIRECT CRAFTSMAN CONSULTATION</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
-              Have a question about your specific jar or biotope?
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-600 max-w-xl leading-relaxed">
-              Snap a clear photo of your terrarium or aquarium and send it directly to our studio team. We inspect moisture, lighting angles, and moss health free of charge.
-            </p>
+      <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 pb-12">
+        <div className="pt-10 border-t border-zinc-100 text-center max-w-xl mx-auto space-y-4">
+          <h3 className="text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
+            Need help with your jar?
+          </h3>
+          <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">
+            Send a photo of your terrarium to our Bangalore studio team for free moisture and lighting advice.
+          </p>
+          <div className="pt-1 flex justify-center">
+            <AnimatedButton
+              href="/contact"
+              variant="dark"
+              className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
+            >
+              <span>Ask a Studio Specialist</span>
+              <ArrowRight className="w-4 h-4" />
+            </AnimatedButton>
           </div>
-          
-          <Link
-            href="/contact"
-            className="px-6 py-3.5 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center space-x-2 cursor-pointer flex-shrink-0 active:scale-[0.98]"
-          >
-            <span>Ask a Studio Specialist</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 
