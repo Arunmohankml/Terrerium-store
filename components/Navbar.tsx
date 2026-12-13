@@ -76,6 +76,11 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
     setHoveredNav(null);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    const raf = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    });
+    return () => cancelAnimationFrame(raf);
   }, [pathname]);
 
   const activeNav = useMemo(() => {
@@ -112,8 +117,8 @@ export const Navbar: React.FC = () => {
 
   const showMegaMenu = hoveredNav === "shop" || hoveredNav === "about" || hoveredNav === "guide";
 
-  const isHome = pathname === "/";
-  const isTransparent = isHome && !isScrolled && !showMegaMenu && !mobileMenuOpen;
+  const hasTransparentHero = pathname === "/" || pathname === "/about";
+  const isTransparent = hasTransparentHero && !isScrolled && !showMegaMenu && !mobileMenuOpen;
 
   return (
     <>
@@ -123,7 +128,7 @@ export const Navbar: React.FC = () => {
       <header
         onMouseLeave={() => setHoveredNav(null)}
         className={`${
-          isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
+          hasTransparentHero ? "fixed top-0 left-0 right-0" : "sticky top-0"
         } z-40 transition-colors duration-200 ${
           isTransparent
             ? "bg-transparent border-b border-transparent text-white"

@@ -1,9 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Compass, MapPin, Clock, Mail, Sprout, ShieldCheck, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  MapPin,
+  Clock,
+  Mail,
+  Sprout,
+  ShieldCheck,
+  MessageCircle,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { resolveImageAsset, TERRARIUM_IMAGES } from "@/lib/assets";
 import { AnimatedButton } from "@/components/AnimatedButton";
 
@@ -56,74 +66,117 @@ const STUDIO_STANDARDS = [
 
 export default function AboutPage() {
   const [activeLayer, setActiveLayer] = useState(0);
+  const [isMuted, setIsMuted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const muteBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let unlocked = false;
+    let cleanupListeners: (() => void) | null = null;
+
+    const tryPlayUnmuted = async () => {
+      try {
+        video.muted = false;
+        await video.play();
+        setIsMuted(false);
+        unlocked = true;
+      } catch {
+        // Browser blocked unmuted autoplay on fresh load; keep playing muted until first interaction
+        video.muted = true;
+        setIsMuted(true);
+        video.play().catch(() => {});
+
+        const unlockOnGesture = (e: Event) => {
+          if (unlocked) return;
+          if (muteBtnRef.current && muteBtnRef.current.contains(e.target as Node)) {
+            return;
+          }
+          unlocked = true;
+          video.muted = false;
+          video.play().catch(() => {});
+          setIsMuted(false);
+          cleanupListeners?.();
+        };
+
+        window.addEventListener("pointerdown", unlockOnGesture, { once: true });
+        window.addEventListener("keydown", unlockOnGesture, { once: true });
+        cleanupListeners = () => {
+          window.removeEventListener("pointerdown", unlockOnGesture);
+          window.removeEventListener("keydown", unlockOnGesture);
+        };
+      }
+    };
+
+    tryPlayUnmuted();
+
+    return () => {
+      cleanupListeners?.();
+    };
+  }, []);
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.play().catch(() => {});
+    }
+    setIsMuted(nextMuted);
+  };
 
   return (
     <div className="bg-white">
       
-      {/* 1. Editorial Hero & Visual Pair with Soft Pastel Wash */}
-      <section
-        className="relative overflow-hidden"
-        style={{
-          background:
-            "linear-gradient(125deg, rgba(219, 234, 254, 0.52) 0%, rgba(237, 233, 254, 0.42) 50%, rgba(254, 215, 170, 0.48) 100%)",
-        }}
-      >
+      {/* 1. Full-Viewport Rain-Glass Video Hero */}
+      <section className="relative w-full h-screen min-h-[600px] overflow-hidden bg-zinc-950 flex items-center">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted={isMuted}
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover scale-[1.02]"
+        >
+          <source src="/videos/about-hero.mp4" type="video/mp4" />
+        </video>
+
+        {/* Balanced readability scrim */}
         <div
-          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white pointer-events-none"
+          className="absolute inset-0 bg-black/45 pointer-events-none"
+          aria-hidden="true"
+        />
+        {/* Top scrim for transparent resting navbar */}
+        <div
+          className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-black/55 to-transparent pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-zinc-950 tracking-tight leading-[1.08]">
+        {/* Top-Right Transparent Sound Toggle */}
+        <button
+          ref={muteBtnRef}
+          type="button"
+          onClick={toggleMute}
+          aria-label={isMuted ? "Unmute background video" : "Mute background video"}
+          title={isMuted ? "Turn sound on" : "Mute sound"}
+          className="absolute top-20 right-5 sm:right-8 lg:right-12 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer"
+        >
+          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </button>
+
+        <div className="relative z-10 max-w-[1720px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-14">
+          <div className="max-w-3xl mx-auto text-center space-y-5">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-white tracking-tight leading-[1.08]">
               A living glass studio born in Bangalore.
             </h1>
 
-            <p className="text-base sm:text-lg text-zinc-600 font-normal leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed max-w-2xl mx-auto">
               Started in 2024 in Koramangala, we craft self-sustaining closed terrariums and tabletop aquascapes built to thrive indoors without daily upkeep.
             </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <AnimatedButton
-                href="/shop"
-                variant="dark"
-                className="px-7 py-3.5 rounded-xl text-sm font-semibold shadow-xs"
-              >
-                <span>Explore Store</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </AnimatedButton>
-              <AnimatedButton
-                href="/build"
-                variant="white"
-                className="px-6 py-3.5 rounded-xl text-sm font-semibold"
-              >
-                <Compass className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
-                <span>Build Custom</span>
-              </AnimatedButton>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="aspect-[3/4] rounded-[24px] overflow-hidden relative bg-white/60 shadow-sm">
-              <Image
-                src="/images/owner-holding-a terrerium-in-hand.png"
-                alt="AquaTerra founder holding handcrafted glass terrarium"
-                fill
-                priority
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="aspect-[3/4] rounded-[24px] overflow-hidden relative bg-white/60 shadow-sm mt-6">
-              <Image
-                src={resolveImageAsset(TERRARIUM_IMAGES.sunlightBowl)}
-                alt="Sunlit Moss Bowl handcrafted in studio"
-                fill
-                priority
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover"
-              />
-            </div>
           </div>
         </div>
       </section>
