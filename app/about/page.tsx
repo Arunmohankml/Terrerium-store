@@ -429,6 +429,7 @@ export default function AboutPage() {
                 <AnimatedButton
                   href="/contact"
                   variant="dark"
+                  auraRing
                   className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
                 >
                   <span>Contact Our Studio</span>

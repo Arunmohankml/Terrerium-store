@@ -63,6 +63,7 @@ export const DarkTelemetrySection: React.FC = () => {
           <AnimatedButton
             href="/blogs"
             variant="light"
+            auraRing
             className="px-7 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider"
           >
             <span>View All Articles</span>

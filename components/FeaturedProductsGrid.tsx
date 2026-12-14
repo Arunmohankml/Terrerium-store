@@ -286,6 +286,7 @@ export const FeaturedProductsGrid: React.FC = () => {
               <AnimatedButton
                 href={activeItem.href}
                 variant="dark"
+                auraRing
                 className="px-6 py-3 rounded-full text-xs font-semibold shadow-xs"
               >
                 <span>{activeItem.cta}</span>
@@ -340,6 +341,7 @@ export const FeaturedProductsGrid: React.FC = () => {
                   <AnimatedButton
                     href={item.href}
                     variant="dark"
+                    auraRing
                     className="px-6 py-3 rounded-xl text-sm font-semibold"
                   >
                     <span>{item.cta}</span>

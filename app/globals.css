@@ -26,6 +26,33 @@ body {
   background: linear-gradient(180deg, rgba(254, 215, 170, 0.4) 0%, rgba(237, 233, 254, 0.5) 50%, rgba(255, 255, 255, 1) 100%);
 }
 
+/* Offset Theme Gradient Outline Ring Around Selected Buttons */
+.theme-btn-ring {
+  position: relative;
+  display: inline-flex;
+  padding: 4px;
+}
+
+.theme-btn-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #7dd3fc 0%, #c084fc 38%, #f472b6 72%, #fdba74 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.theme-btn-ring:hover::before {
+  opacity: 1;
+  filter: saturate(1.18);
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

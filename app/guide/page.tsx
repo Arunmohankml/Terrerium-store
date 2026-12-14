@@ -549,6 +549,7 @@ export default function GuidePage() {
                   <AnimatedButton
                     onClick={() => setSelectedGuide(heroGuide)}
                     variant="dark"
+                    auraRing
                     className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
                   >
                     <span>Read Complete Guide</span>
@@ -711,6 +712,7 @@ export default function GuidePage() {
               <AnimatedButton
                 href="/contact"
                 variant="dark"
+                auraRing
                 className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
               >
                 <span>Ask a Studio Specialist</span>

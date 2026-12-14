@@ -108,6 +108,7 @@ export const StudioReviewsSection: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             variant="light"
+            auraRing
             className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

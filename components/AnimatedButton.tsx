@@ -14,6 +14,7 @@ export interface AnimatedButtonProps {
   target?: string;
   rel?: string;
   title?: string;
+  auraRing?: boolean;
 }
 
 /**
@@ -50,6 +51,7 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   target,
   rel,
   title,
+  auraRing = false,
 }) => {
   const isDark = variant === "dark";
   const [isHovered, setIsHovered] = useState(false);
@@ -122,24 +124,20 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
 
   const sharedClasses = `group relative overflow-hidden isolate transform-gpu inline-flex items-center justify-center font-medium transition-all duration-300 select-none cursor-pointer active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none ${baseClasses} ${className}`;
 
-  if (href) {
-    return (
-      <Link
-        href={href}
-        onClick={onClick as any}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className={sharedClasses}
-        target={target}
-        rel={rel}
-        title={title}
-      >
-        {content}
-      </Link>
-    );
-  }
-
-  return (
+  const buttonNode = href ? (
+    <Link
+      href={href}
+      onClick={onClick as any}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={sharedClasses}
+      target={target}
+      rel={rel}
+      title={title}
+    >
+      {content}
+    </Link>
+  ) : (
     <button
       type={type}
       disabled={disabled}
@@ -151,5 +149,20 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
     >
       {content}
     </button>
+  );
+
+  if (!auraRing) return buttonNode;
+
+  const isPill = className.includes("rounded-full");
+  const isFullWidth = className.includes("w-full");
+
+  return (
+    <span
+      className={`theme-btn-ring ${isPill ? "rounded-full" : "rounded-[16px]"} ${
+        isFullWidth ? "w-full" : ""
+      }`}
+    >
+      {buttonNode}
+    </span>
   );
 };

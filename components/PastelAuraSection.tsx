@@ -61,6 +61,7 @@ export const PastelAuraSection: React.FC = () => {
             <AnimatedButton
               href="/shop"
               variant="light"
+              auraRing
               className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold"
             >
               <span>Browse All Specimens</span>

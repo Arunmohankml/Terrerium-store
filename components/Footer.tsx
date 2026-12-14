@@ -29,22 +29,14 @@ export const Footer: React.FC = () => {
             
             {/* Brand Info */}
             <div className="col-span-2 md:col-span-4 lg:col-span-3 space-y-4">
-              <Link href="/" className="flex items-center space-x-2.5 group select-none">
-                <div className="relative w-9 h-9 rounded-full bg-white/95 p-0.5 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-                  <Image
-                    src="/logo.png"
-                    alt="AquaTerra Logo"
-                    width={36}
-                    height={36}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="font-bold text-lg tracking-tight text-white">AquaTerra</span>
-                  <span className="text-[10px] font-semibold text-zinc-300 bg-zinc-800 px-2 py-0.5 rounded-full">
-                    STUDIO
-                  </span>
-                </div>
+              <Link href="/" className="inline-flex items-center group select-none">
+                <Image
+                  src="/logo.png"
+                  alt="The Living Hood Logo"
+                  width={849}
+                  height={660}
+                  className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                />
               </Link>
 
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xs">

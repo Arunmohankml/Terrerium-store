@@ -202,6 +202,7 @@ export default function ProjectsPage() {
             <AnimatedButton
               href="/contact"
               variant="dark"
+              auraRing
               className="px-6 py-3 rounded-xl text-xs font-semibold"
             >
               <span>Commission a Project</span>

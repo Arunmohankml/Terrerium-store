@@ -157,39 +157,18 @@ export const Navbar: React.FC = () => {
 
               <Link
                 href="/"
-                className="flex items-center space-x-2 cursor-pointer select-none group"
+                className="flex items-center cursor-pointer select-none group"
               >
-                <div
-                  className={`relative w-8 h-8 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105 ${
-                    isTransparent ? "rounded-full bg-white/90 p-0.5 shadow-2xs" : ""
+                <Image
+                  src="/logo.png"
+                  alt="The Living Hood Logo"
+                  width={849}
+                  height={660}
+                  className={`h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
+                    isTransparent ? "drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]" : ""
                   }`}
-                >
-                  <Image
-                    src="/logo.png"
-                    alt="AquaTerra Logo"
-                    width={32}
-                    height={32}
-                    className="w-full h-full object-contain"
-                    priority
-                  />
-                </div>
-
-                <div className="flex items-center space-x-1.5">
-                  <span
-                    className={`font-bold text-lg tracking-tight transition-colors ${
-                      isTransparent ? "text-white" : "text-zinc-900"
-                    }`}
-                  >
-                    AquaTerra
-                  </span>
-                  <span
-                    className={`hidden sm:inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded-full transition-colors ${
-                      isTransparent ? "text-white/90 bg-white/15" : "text-zinc-400 bg-zinc-100"
-                    }`}
-                  >
-                    STUDIO
-                  </span>
-                </div>
+                  priority
+                />
               </Link>
             </div>
 
