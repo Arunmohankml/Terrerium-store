@@ -74,29 +74,29 @@ function BlogsContent() {
         </div>
       </div>
 
-      {/* Borderless 3-Column Blog Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+      {/* Borderless Blog Grid: 2 Side-by-Side on Mobile, 3 on Desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-8 lg:gap-10">
         {filteredPosts.map((post) => (
           <article
             key={post.id}
             onClick={() => setSelectedPost(post)}
-            className="flex flex-col space-y-4 group cursor-pointer"
+            className="flex flex-col space-y-2.5 sm:space-y-4 group cursor-pointer"
           >
-            <div className="aspect-[16/10] rounded-[24px] overflow-hidden relative bg-zinc-100">
+            <div className="aspect-[16/10] rounded-[18px] sm:rounded-[24px] overflow-hidden relative bg-zinc-100">
               <Image
                 src={resolveImageAsset(post.image)}
                 alt={post.title}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
 
-            <div className="text-center max-w-sm mx-auto space-y-1.5 px-2">
-              <h2 className="text-lg sm:text-xl font-semibold text-zinc-950 tracking-tight leading-snug group-hover:text-zinc-600 transition-colors">
+            <div className="text-center max-w-sm mx-auto space-y-1 sm:space-y-1.5 px-1 sm:px-2">
+              <h2 className="text-xs sm:text-lg lg:text-xl font-semibold text-zinc-950 tracking-tight leading-snug group-hover:text-zinc-600 transition-colors line-clamp-2">
                 {post.title}
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">
+              <p className="text-[11px] sm:text-sm text-zinc-500 leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {post.excerpt}
               </p>
             </div>

@@ -69,17 +69,18 @@ export const PastelAuraSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Clean Minimal Biotope Matcher */}
-        <div className="lg:col-span-6 flex justify-center">
-          <div className="w-full max-w-xl bg-white rounded-[24px] p-6 sm:p-8 border-2 border-zinc-950 space-y-6">
-            <div className="pb-4 border-b border-zinc-100">
-              <h3 className="text-lg sm:text-xl font-semibold text-zinc-950 tracking-tight">
-                Ecosystem Matcher
-              </h3>
-              <p className="text-xs text-zinc-500 mt-0.5">
-                Select your environment to see the best match.
-              </p>
-            </div>
+        {/* Right Column: Pastel Aura Framed Biotope Matcher */}
+        <div className="lg:col-span-6 sm:flex sm:justify-center">
+          <div className="-mx-5 sm:mx-0 sm:w-full sm:max-w-xl pastel-aura-canvas rounded-none sm:rounded-[30px] p-4 sm:p-6 shadow-2xs">
+            <div className="bg-white rounded-[22px] p-6 sm:p-8 shadow-sm border border-white/80 space-y-6">
+              <div className="pb-4 border-b border-zinc-100">
+                <h3 className="text-lg sm:text-xl font-semibold text-zinc-950 tracking-tight">
+                  Ecosystem Matcher
+                </h3>
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  Select your environment to see the best match.
+                </p>
+              </div>
 
             {/* Selectors */}
             <div className="space-y-4">
@@ -238,6 +239,7 @@ export const PastelAuraSection: React.FC = () => {
                 )}
               </motion.div>
             </AnimatePresence>
+            </div>
           </div>
         </div>
 

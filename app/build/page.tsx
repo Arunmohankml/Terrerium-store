@@ -468,9 +468,10 @@ export default function BuildPage() {
             </div>
           </div>
 
-          {/* Right Column: Clean White Active Recipe Card (Matches Site Aesthetic) */}
+          {/* Right Column: Pastel Aura Framed Active Recipe Card */}
           <div className="lg:col-span-5 sticky top-20">
-            <div className="bg-white rounded-[24px] p-6 sm:p-8 border-2 border-zinc-950 space-y-5">
+            <div className="-mx-5 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[30px] p-4 sm:p-5 shadow-2xs">
+              <div className="bg-white rounded-[22px] p-6 sm:p-7 shadow-sm border border-white/80 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
                 <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                   Your Custom Recipe
@@ -541,6 +542,7 @@ export default function BuildPage() {
                   <span>Add Custom Build to Bag</span>
                 </AnimatedButton>
               )}
+              </div>
             </div>
           </div>
 

@@ -178,34 +178,36 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      {/* Commission Strip */}
-      <div className="pt-8 border-t border-zinc-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div className="space-y-1">
-          <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight">
-            Planning a living piece for your space?
-          </h3>
-          <p className="text-xs sm:text-sm text-zinc-500">
-            Configure your own glass build or speak directly with our Bangalore workshop.
-          </p>
-        </div>
+      {/* Commission Strip with Signature Pastel Aura Frame */}
+      <div className="-mx-5 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[28px] p-4 sm:p-5 shadow-2xs">
+        <div className="bg-white rounded-[22px] p-6 sm:p-8 border border-white/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-1">
+            <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight">
+              Planning a living piece for your space?
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-500">
+              Configure your own glass build or speak directly with our Bangalore workshop.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
-          <AnimatedButton
-            href="/build"
-            variant="white"
-            className="px-5 py-3 rounded-xl text-xs font-semibold"
-          >
-            <Compass className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
-            <span>Custom Builder</span>
-          </AnimatedButton>
-          <AnimatedButton
-            href="/contact"
-            variant="dark"
-            className="px-6 py-3 rounded-xl text-xs font-semibold"
-          >
-            <span>Commission a Project</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </AnimatedButton>
+          <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+            <AnimatedButton
+              href="/build"
+              variant="white"
+              className="px-5 py-3 rounded-xl text-xs font-semibold"
+            >
+              <Compass className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
+              <span>Custom Builder</span>
+            </AnimatedButton>
+            <AnimatedButton
+              href="/contact"
+              variant="dark"
+              className="px-6 py-3 rounded-xl text-xs font-semibold"
+            >
+              <span>Commission a Project</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </AnimatedButton>
+          </div>
         </div>
       </div>
 

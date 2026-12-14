@@ -35,8 +35,9 @@ export default function OrderSuccessPage() {
     <div className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
       <div className="max-w-3xl mx-auto space-y-8">
       
-      {/* Main Success Bento Card */}
-      <div className="bg-[#f4f4f6] rounded-[32px] p-8 sm:p-12 border border-zinc-200/60 text-center space-y-6 shadow-sm">
+      {/* Main Success Bento Card with Signature Pastel Aura Frame */}
+      <div className="-mx-5 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[32px] p-4 sm:p-6 shadow-2xs">
+        <div className="bg-white rounded-[24px] p-7 sm:p-11 border border-white/80 text-center space-y-6 shadow-sm">
         
         {/* Checkmark Icon */}
         <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-2xs">
@@ -55,8 +56,8 @@ export default function OrderSuccessPage() {
           </p>
         </div>
 
-        {/* Order Details Receipt Box (AnonVote Table Style) */}
-        <div className="bg-white rounded-2xl p-6 border border-zinc-200/80 shadow-xs text-left space-y-4 font-mono text-xs">
+        {/* Order Details Receipt Box */}
+        <div className="bg-zinc-50/70 rounded-2xl p-6 border border-zinc-200/80 text-left space-y-4 font-mono text-xs">
           <div className="flex items-center justify-between pb-2 border-b border-zinc-100 text-[11px] text-zinc-400 font-bold uppercase">
             <span>AUDIT RECEIPT</span>
             <span>STATUS: CONFIRMED</span>
@@ -86,7 +87,7 @@ export default function OrderSuccessPage() {
 
         {/* 2 Checkpoint indicators */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-          <div className="bg-white p-5 rounded-2xl border border-zinc-200/60 flex items-start space-x-3">
+          <div className="bg-zinc-50/70 p-5 rounded-2xl border border-zinc-200/60 flex items-start space-x-3">
             <PackageCheck className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="text-xs font-bold text-zinc-900">Biological Inspection</h4>
@@ -96,7 +97,7 @@ export default function OrderSuccessPage() {
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-zinc-200/60 flex items-start space-x-3">
+          <div className="bg-zinc-50/70 p-5 rounded-2xl border border-zinc-200/60 flex items-start space-x-3">
             <Truck className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="text-xs font-bold text-zinc-900">Express Temperature Tracking</h4>
@@ -125,6 +126,7 @@ export default function OrderSuccessPage() {
           </Link>
         </div>
 
+      </div>
       </div>
       </div>
 

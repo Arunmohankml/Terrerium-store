@@ -37,7 +37,50 @@ export const BentoFeatures: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      {/* Mobile Zig-Zag Alternating Rows (< md) */}
+      <div className="md:hidden space-y-6">
+        {BENTO_CARDS.map((card, idx) => {
+          const isReversed = idx % 2 === 1;
+          return (
+            <div
+              key={card.title}
+              className="grid grid-cols-2 gap-4 items-center group"
+            >
+              {/* Photo */}
+              <div
+                className={`aspect-[4/3.4] rounded-[18px] overflow-hidden relative bg-zinc-100 ${
+                  isReversed ? "order-2" : "order-1"
+                }`}
+              >
+                <Image
+                  src={resolveImageAsset(card.image)}
+                  alt={card.title}
+                  fill
+                  sizes="50vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              {/* Centered Text Stack Beside Photo */}
+              <div
+                className={`text-center space-y-1.5 px-1 ${
+                  isReversed ? "order-1" : "order-2"
+                }`}
+              >
+                <h3 className="text-sm font-semibold text-zinc-950 tracking-tight leading-snug">
+                  {card.title}
+                </h3>
+                <p className="text-[11px] text-zinc-500 leading-relaxed font-normal">
+                  {card.desc}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop 3-Column Bento Grid (>= md) */}
+      <div className="hidden md:grid md:grid-cols-3 gap-6 sm:gap-8">
         {BENTO_CARDS.map((card, idx) => (
           <div key={idx} className="group space-y-4">
             {/* Clean Rounded Photo on Top (No Outer Card Box) */}
@@ -46,7 +89,7 @@ export const BentoFeatures: React.FC = () => {
                 src={resolveImageAsset(card.image)}
                 alt={card.title}
                 fill
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>

@@ -25,32 +25,32 @@ export const DarkTelemetrySection: React.FC = () => {
           </p>
         </div>
 
-        {/* 3 Clean Editorial Blog Columns (Left-Aligned Copy + Rounded Photos) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {featuredBlogs.map((post) => (
+        {/* Blog Columns: 2 Side-by-Side on Mobile, 3 on Desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
+          {featuredBlogs.map((post, idx) => (
             <Link
               key={post.id}
               href={`/blogs?post=${post.id}`}
-              className="flex flex-col group space-y-4"
+              className={`${idx === 2 ? "hidden md:flex" : "flex"} flex-col group space-y-2.5 sm:space-y-4`}
             >
-              <div className="aspect-square rounded-[24px] overflow-hidden relative bg-zinc-100 flex-shrink-0">
+              <div className="aspect-square rounded-[18px] sm:rounded-[24px] overflow-hidden relative bg-zinc-100 flex-shrink-0">
                 <Image
                   src={resolveImageAsset(post.image)}
                   alt={post.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
 
-              <div className="space-y-2 text-left">
-                <h3 className="text-base sm:text-lg font-semibold uppercase tracking-tight text-zinc-950 group-hover:text-zinc-600 transition-colors leading-snug">
+              <div className="space-y-1.5 sm:space-y-2 text-left">
+                <h3 className="text-xs sm:text-base lg:text-lg font-semibold uppercase tracking-tight text-zinc-950 group-hover:text-zinc-600 transition-colors leading-snug line-clamp-2">
                   {post.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">
+                <p className="text-[11px] sm:text-sm text-zinc-500 leading-relaxed line-clamp-2 sm:line-clamp-none">
                   {post.excerpt}
                 </p>
-                <span className="inline-block pt-1 text-xs font-medium text-zinc-900 underline underline-offset-4 group-hover:text-zinc-600 transition-colors">
+                <span className="inline-block pt-0.5 sm:pt-1 text-[11px] sm:text-xs font-medium text-zinc-900 underline underline-offset-4 group-hover:text-zinc-600 transition-colors">
                   Read more
                 </span>
               </div>

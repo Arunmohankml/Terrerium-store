@@ -307,7 +307,52 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        {/* Mobile Zig-Zag Alternating Rows (< md) */}
+        <div className="md:hidden space-y-6">
+          {STUDIO_STANDARDS.map((item, idx) => {
+            const Icon = item.icon;
+            const isReversed = idx % 2 === 1;
+            return (
+              <div
+                key={`mobile-${item.title}`}
+                className="grid grid-cols-2 gap-4 items-center group"
+              >
+                <div
+                  className={`aspect-[4/3.6] rounded-[18px] overflow-hidden relative bg-zinc-100 ${
+                    isReversed ? "order-2" : "order-1"
+                  }`}
+                >
+                  <Image
+                    src={resolveImageAsset(item.image)}
+                    alt={item.title}
+                    fill
+                    sizes="50vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+                <div
+                  className={`space-y-1.5 text-center px-1 ${
+                    isReversed ? "order-1" : "order-2"
+                  }`}
+                >
+                  <div className="inline-flex items-center justify-center space-x-1.5">
+                    <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${item.iconColor}`} />
+                    <h3 className="text-sm font-semibold text-zinc-950 tracking-tight leading-snug">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop 3-Column Row (>= md) */}
+        <div className="hidden md:grid max-w-5xl mx-auto md:grid-cols-3 gap-6 sm:gap-8">
           {STUDIO_STANDARDS.map((item) => {
             const Icon = item.icon;
             return (
@@ -317,7 +362,7 @@ export default function AboutPage() {
                     src={resolveImageAsset(item.image)}
                     alt={item.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -339,61 +384,65 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Visit & Studio Details Split */}
-      <section className="pt-10 border-t border-zinc-100 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div className="lg:col-span-6">
-          <div className="aspect-[16/10] rounded-[28px] overflow-hidden relative bg-zinc-100">
-            <Image
-              src="/images/banner-owner sitting near a terrerium-2.png"
-              alt="AquaTerra Studio in Koramangala, Bangalore"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        <div className="lg:col-span-6 space-y-6">
-          <div className="space-y-2.5">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight leading-tight">
-              Built in Koramangala, shipped nationwide.
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-500 leading-relaxed max-w-lg">
-              Visit our Bangalore workshop to see living builds in person, or reach out for custom dimensions and care advice.
-            </p>
-          </div>
-
-          <div className="space-y-3 pt-1 text-xs sm:text-sm text-zinc-700">
-            <div className="flex items-center space-x-3">
-              <MapPin className="w-4 h-4 text-zinc-500 flex-shrink-0" />
-              <span>Koramangala 4th Block, Bangalore 560034</span>
+      {/* 5. Visit & Studio Details Split Inside Unified Pastel Aura Frame */}
+      <section className="pt-8 border-t border-zinc-100">
+        <div className="-mx-5 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[32px] p-4 sm:p-6 shadow-2xs">
+          <div className="bg-white rounded-[24px] p-5 sm:p-8 lg:p-10 border border-white/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <div className="aspect-[16/10] rounded-[20px] overflow-hidden relative bg-zinc-100">
+                <Image
+                  src="/images/banner-owner sitting near a terrerium-2.png"
+                  alt="AquaTerra Studio in Koramangala, Bangalore"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
-            <div className="flex items-center space-x-3">
-              <Clock className="w-4 h-4 text-zinc-500 flex-shrink-0" />
-              <span>Mon – Sat · 10:00 AM – 7:00 PM IST</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <Mail className="w-4 h-4 text-zinc-500 flex-shrink-0" />
-              <span>care@aquaterra.in</span>
-            </div>
-          </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3.5">
-            <AnimatedButton
-              href="/contact"
-              variant="dark"
-              className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
-            >
-              <span>Contact Our Studio</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </AnimatedButton>
-            <AnimatedButton
-              href="/projects"
-              variant="light"
-              className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
-            >
-              <span>View Past Projects</span>
-            </AnimatedButton>
+            <div className="lg:col-span-6 space-y-6">
+              <div className="space-y-2.5">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-zinc-950 tracking-tight leading-tight">
+                  Built in Koramangala, shipped nationwide.
+                </h2>
+                <p className="text-sm sm:text-base text-zinc-500 leading-relaxed max-w-lg">
+                  Visit our Bangalore workshop to see living builds in person, or reach out for custom dimensions and care advice.
+                </p>
+              </div>
+
+              <div className="space-y-3 pt-1 text-xs sm:text-sm text-zinc-700">
+                <div className="flex items-center space-x-3">
+                  <MapPin className="w-4 h-4 text-zinc-500 flex-shrink-0" />
+                  <span>Koramangala 4th Block, Bangalore 560034</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Clock className="w-4 h-4 text-zinc-500 flex-shrink-0" />
+                  <span>Mon – Sat · 10:00 AM – 7:00 PM IST</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Mail className="w-4 h-4 text-zinc-500 flex-shrink-0" />
+                  <span>care@aquaterra.in</span>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                <AnimatedButton
+                  href="/contact"
+                  variant="dark"
+                  className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
+                >
+                  <span>Contact Our Studio</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </AnimatedButton>
+                <AnimatedButton
+                  href="/projects"
+                  variant="light"
+                  className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
+                >
+                  <span>View Past Projects</span>
+                </AnimatedButton>
+              </div>
+            </div>
           </div>
         </div>
       </section>

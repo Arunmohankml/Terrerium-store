@@ -583,7 +583,7 @@ export const Navbar: React.FC = () => {
         </AnimatePresence>
 
         {/* ======================================================== */}
-        {/* MOBILE BURGER OVERLAY MENU (Overlaps page content)      */}
+        {/* MOBILE BURGER STACKED MENU (Solid White Vertical Stack)  */}
         {/* ======================================================== */}
         <AnimatePresence>
           {mobileMenuOpen && (
@@ -594,225 +594,94 @@ export const Navbar: React.FC = () => {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="md:hidden fixed inset-0 top-14 bg-zinc-950/25 backdrop-blur-xs z-40"
+                className="md:hidden fixed inset-0 top-14 bg-zinc-950/30 backdrop-blur-xs z-40"
                 aria-hidden="true"
               />
 
               <motion.div
-                initial={{ opacity: 0, y: -8 }}
+                initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="md:hidden absolute top-full left-0 right-0 z-50 bg-white/98 backdrop-blur-xl border-b border-zinc-200/80 shadow-2xl max-h-[calc(100vh-3.5rem)] overflow-y-auto overscroll-contain"
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="md:hidden absolute top-full left-0 right-0 z-50 bg-white border-b border-zinc-200 shadow-2xl max-h-[calc(100vh-3.5rem)] overflow-y-auto overscroll-contain"
               >
-                <div className="max-w-[1720px] mx-auto px-5 sm:px-8 py-4 space-y-3.5">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    
-                    <Link
-                      href="/shop"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex flex-col justify-between space-y-2.5 ${
-                        activeNav === "shop"
-                          ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                          : "bg-[#f4f4f6] text-zinc-800 border-zinc-200/70 hover:bg-zinc-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-2xs ${
-                        activeNav === "shop" ? "bg-zinc-800 text-white" : "bg-white text-zinc-900"
-                      }`}>
-                        <Store className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">Store</p>
-                        <p className={`text-[10px] font-mono ${activeNav === "shop" ? "text-zinc-300" : "text-zinc-500"}`}>
-                          Living Collection
-                        </p>
-                      </div>
-                    </Link>
+                <div className="max-w-[1720px] mx-auto px-5 sm:px-8 py-3">
+                  {/* Normal Stacked Vertical Links */}
+                  <nav aria-label="Mobile Navigation" className="divide-y divide-zinc-100">
+                    {[
+                      { id: "shop", label: "Store", href: "/shop", icon: Store },
+                      { id: "about", label: "About", href: "/about", icon: Sparkles },
+                      { id: "build", label: "Build", href: "/build", icon: Compass },
+                      { id: "projects", label: "Projects", href: "/projects", icon: FolderKanban },
+                      { id: "guide", label: "Guide", href: "/guide", icon: BookOpen },
+                      { id: "blogs", label: "Blogs", href: "/blogs", icon: BookOpen },
+                      { id: "contact", label: "Contact", href: "/contact", icon: MessageSquare },
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeNav === item.id;
+                      return (
+                        <Link
+                          key={item.id}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`flex items-center justify-between py-3.5 px-2 -mx-2 rounded-xl transition-colors ${
+                            isActive
+                              ? "text-zinc-950 font-semibold bg-zinc-50"
+                              : "text-zinc-700 hover:text-zinc-950 hover:bg-zinc-50/70 font-medium"
+                          }`}
+                        >
+                          <span className="flex items-center space-x-3">
+                            <Icon className={`w-4 h-4 ${isActive ? "text-zinc-950" : "text-zinc-400"}`} />
+                            <span className="text-sm">{item.label}</span>
+                          </span>
+                          <ArrowRight className={`w-3.5 h-3.5 ${isActive ? "text-zinc-950" : "text-zinc-300"}`} />
+                        </Link>
+                      );
+                    })}
 
-                    <Link
-                      href="/about"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex flex-col justify-between space-y-2.5 ${
-                        activeNav === "about"
-                          ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                          : "bg-[#f4f4f6] text-zinc-800 border-zinc-200/70 hover:bg-zinc-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-2xs ${
-                        activeNav === "about" ? "bg-zinc-800 text-white" : "bg-white text-zinc-900"
-                      }`}>
-                        <Sparkles className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">About</p>
-                        <p className={`text-[10px] font-mono ${activeNav === "about" ? "text-zinc-300" : "text-zinc-500"}`}>
-                          Our Studio
-                        </p>
-                      </div>
-                    </Link>
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center justify-between py-3.5 px-2 -mx-2 rounded-xl text-zinc-950 font-semibold hover:bg-zinc-50 transition-colors"
+                      >
+                        <span className="flex items-center space-x-3">
+                          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                          <span className="text-sm">Admin Hub</span>
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />
+                      </Link>
+                    )}
+                  </nav>
 
-                    <Link
-                      href="/build"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex flex-col justify-between space-y-2.5 ${
-                        activeNav === "build"
-                          ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                          : "bg-[#f4f4f6] text-zinc-800 border-zinc-200/70 hover:bg-zinc-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-2xs ${
-                        activeNav === "build" ? "bg-zinc-800 text-white" : "bg-white text-zinc-900"
-                      }`}>
-                        <Compass className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">Build</p>
-                        <p className={`text-[10px] font-mono ${activeNav === "build" ? "text-zinc-300" : "text-zinc-500"}`}>
-                          Custom Studio
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/projects"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex flex-col justify-between space-y-2.5 ${
-                        activeNav === "projects"
-                          ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                          : "bg-[#f4f4f6] text-zinc-800 border-zinc-200/70 hover:bg-zinc-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-2xs ${
-                        activeNav === "projects" ? "bg-zinc-800 text-white" : "bg-white text-zinc-900"
-                      }`}>
-                        <FolderKanban className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">Projects</p>
-                        <p className={`text-[10px] font-mono ${activeNav === "projects" ? "text-zinc-300" : "text-zinc-500"}`}>
-                          Past Installations
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/guide"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex flex-col justify-between space-y-2.5 ${
-                        activeNav === "guide"
-                          ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                          : "bg-[#f4f4f6] text-zinc-800 border-zinc-200/70 hover:bg-zinc-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-2xs ${
-                        activeNav === "guide" ? "bg-zinc-800 text-white" : "bg-white text-zinc-900"
-                      }`}>
-                        <BookOpen className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">Guide</p>
-                        <p className={`text-[10px] font-mono ${activeNav === "guide" ? "text-zinc-300" : "text-zinc-500"}`}>
-                          Care Manuals
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/blogs"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex flex-col justify-between space-y-2.5 ${
-                        activeNav === "blogs"
-                          ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                          : "bg-[#f4f4f6] text-zinc-800 border-zinc-200/70 hover:bg-zinc-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-2xs ${
-                        activeNav === "blogs" ? "bg-zinc-800 text-white" : "bg-white text-zinc-900"
-                      }`}>
-                        <BookOpen className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">Blogs</p>
-                        <p className={`text-[10px] font-mono ${activeNav === "blogs" ? "text-zinc-300" : "text-zinc-500"}`}>
-                          Studio Journal
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/contact"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex flex-col justify-between space-y-2.5 ${
-                        activeNav === "contact"
-                          ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                          : "bg-[#f4f4f6] text-zinc-800 border-zinc-200/70 hover:bg-zinc-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-2xs ${
-                        activeNav === "contact" ? "bg-zinc-800 text-white" : "bg-white text-zinc-900"
-                      }`}>
-                        <MessageSquare className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">Contact</p>
-                        <p className={`text-[10px] font-mono ${activeNav === "contact" ? "text-zinc-300" : "text-zinc-500"}`}>
-                          Studio Support
-                        </p>
-                      </div>
-                    </Link>
-
+                  {/* Bottom Stacked Bag Row & CTA */}
+                  <div className="pt-3 mt-1 border-t border-zinc-100 space-y-2.5 pb-2">
                     <button
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
                         setIsCartOpen(true);
                       }}
-                      className="col-span-2 p-3.5 rounded-2xl bg-[#f4f4f6] hover:bg-zinc-200 border border-zinc-200/70 text-zinc-800 transition-all active:scale-[0.98] flex items-center justify-between text-left cursor-pointer"
+                      className="w-full py-3 px-3.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/70 text-zinc-900 transition-colors flex items-center justify-between text-left cursor-pointer"
                     >
-                      <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-zinc-900 shadow-2xs relative">
-                          <ShoppingBag className="w-4 h-4" />
-                          {itemCount > 0 && (
-                            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#18181b] text-white text-[9px] font-bold flex items-center justify-center font-mono">
-                              {itemCount}
-                            </span>
-                          )}
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold">Shopping Bag ({itemCount})</p>
-                          <p className="text-[10px] text-zinc-500 font-mono">
-                            {cartTotal > 0 ? `₹${cartTotal.toLocaleString("en-IN")}` : "0 items"}
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowRight className="w-4 h-4 text-zinc-400" />
+                      <span className="flex items-center space-x-3">
+                        <ShoppingBag className="w-4 h-4 text-zinc-700" />
+                        <span className="text-xs font-semibold">Shopping Bag ({itemCount})</span>
+                      </span>
+                      <span className="text-xs font-mono text-zinc-500">
+                        {cartTotal > 0 ? `₹${cartTotal.toLocaleString("en-IN")}` : "0 items"}
+                      </span>
                     </button>
 
-                    {isAdmin && (
-                      <Link
-                        href="/admin"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="col-span-2 p-3.5 rounded-2xl bg-zinc-900 text-white flex items-center justify-between shadow-xs transition-all active:scale-[0.98]"
-                      >
-                        <div className="flex items-center space-x-2.5">
-                          <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                          <span className="text-xs font-bold">Admin Hub</span>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-zinc-400" />
-                      </Link>
-                    )}
-
+                    <Link
+                      href="/shop"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-full py-3.5 px-4 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-xs font-semibold flex items-center justify-center space-x-2 transition-colors"
+                    >
+                      <span>Shop All Living Specimens</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </div>
-
-                  <Link
-                    href="/shop"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-full py-3.5 px-4 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white text-xs font-bold flex items-center justify-center space-x-2 shadow-xs transition-colors"
-                  >
-                    <span>Shop All Living Specimens</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
                 </div>
               </motion.div>
             </>

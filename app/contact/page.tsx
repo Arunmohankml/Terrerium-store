@@ -59,108 +59,110 @@ export default function ContactPage() {
       {/* 2-Column Contact Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pt-8 border-t border-zinc-100">
         
-        {/* Left Column: Clean Form Directly on Page */}
-        <div className="lg:col-span-7 space-y-6">
-          <div>
-            <h2 className="text-xl font-semibold text-zinc-950 tracking-tight">Send a Studio Message</h2>
-            <p className="text-sm text-zinc-500 mt-1">We treat every inquiry with personalized care.</p>
-          </div>
-
-          {submitted ? (
-            <div className="p-8 rounded-2xl border border-emerald-200 bg-emerald-50/50 text-emerald-900 space-y-2 text-center">
-              <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                <Check className="w-5 h-5" />
-              </div>
-              <h3 className="font-semibold text-sm">Message Transmitted Successfully</h3>
-              <p className="text-xs text-emerald-700">Our botanical specialists will review your note and respond shortly.</p>
+        {/* Left Column: Pastel Aura Framed Form Card */}
+        <div className="lg:col-span-7 -mx-5 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[30px] p-4 sm:p-6 shadow-2xs">
+          <div className="bg-white rounded-[22px] p-6 sm:p-8 shadow-sm border border-white/80 space-y-6">
+            <div>
+              <h2 className="text-xl font-semibold text-zinc-950 tracking-tight">Send a Studio Message</h2>
+              <p className="text-sm text-zinc-500 mt-1">We treat every inquiry with personalized care.</p>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+            {submitted ? (
+              <div className="p-8 rounded-2xl border border-emerald-200 bg-emerald-50/50 text-emerald-900 space-y-2 text-center">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                  <Check className="w-5 h-5" />
+                </div>
+                <h3 className="font-semibold text-sm">Message Transmitted Successfully</h3>
+                <p className="text-xs text-emerald-700">Our botanical specialists will review your note and respond shortly.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-600 mb-1.5">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Maya Sharma"
+                      className="w-full bg-zinc-50/70 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-900 transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-600 mb-1.5">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="maya@example.com"
+                      className="w-full bg-zinc-50/70 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-900 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-600 mb-1.5">
+                      Phone Number (Optional)
+                    </label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+91 98765 43210"
+                      className="w-full bg-zinc-50/70 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-900 transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-600 mb-1.5">
+                      Inquiry Topic
+                    </label>
+                    <select
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="w-full bg-zinc-50/70 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 focus:outline-none focus:bg-white focus:border-zinc-900 transition-colors cursor-pointer"
+                    >
+                      <option value="Terrarium Consultation">Terrarium Consultation</option>
+                      <option value="Custom Installation">Custom Installation</option>
+                      <option value="Order & Shipping">Order & Shipping Status</option>
+                      <option value="Care Troubleshooting">Care Troubleshooting</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div>
                   <label className="block text-xs font-medium text-zinc-600 mb-1.5">
-                    Full Name
+                    Your Message
                   </label>
-                  <input
-                    type="text"
+                  <textarea
                     required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Maya Sharma"
-                    className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 transition-colors"
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Tell us about your room, lighting, or specific terrarium ideas..."
+                    className="w-full bg-zinc-50/70 border border-zinc-200 rounded-xl p-4 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-900 transition-colors resize-y"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-medium text-zinc-600 mb-1.5">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="maya@example.com"
-                    className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-xs font-medium text-zinc-600 mb-1.5">
-                    Phone Number (Optional)
-                  </label>
-                  <input
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+91 98765 43210"
-                    className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-zinc-600 mb-1.5">
-                    Inquiry Topic
-                  </label>
-                  <select
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 transition-colors cursor-pointer"
-                  >
-                    <option value="Terrarium Consultation">Terrarium Consultation</option>
-                    <option value="Custom Installation">Custom Installation</option>
-                    <option value="Order & Shipping">Order & Shipping Status</option>
-                    <option value="Care Troubleshooting">Care Troubleshooting</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-zinc-600 mb-1.5">
-                  Your Message
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell us about your room, lighting, or specific terrarium ideas..."
-                  className="w-full bg-white border border-zinc-200 rounded-xl p-4 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 transition-colors resize-y"
-                />
-              </div>
-
-              <AnimatedButton
-                type="submit"
-                variant="dark"
-                className="w-full sm:w-auto py-3.5 px-8 rounded-full text-sm font-medium"
-              >
-                <Send className="w-4 h-4" />
-                <span>Send Message</span>
-              </AnimatedButton>
-            </form>
-          )}
+                <AnimatedButton
+                  type="submit"
+                  variant="dark"
+                  className="w-full sm:w-auto py-3.5 px-8 rounded-full text-sm font-medium"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Send Message</span>
+                </AnimatedButton>
+              </form>
+            )}
+          </div>
         </div>
 
         {/* Right Column: Contact Details Directly on Page */}

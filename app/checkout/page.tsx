@@ -278,8 +278,10 @@ export default function CheckoutPage() {
 
         </div>
 
-        {/* Right Column: Sticky Order Summary */}
-        <div className="lg:col-span-5 bg-white rounded-[32px] p-6 sm:p-8 border border-zinc-200/60 shadow-sm space-y-6 sticky top-20">
+        {/* Right Column: Pastel Aura Framed Sticky Order Summary */}
+        <div className="lg:col-span-5 sticky top-20">
+          <div className="-mx-4 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[32px] p-4 sm:p-5 shadow-2xs">
+            <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-white/80 shadow-sm space-y-6">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
             <h2 className="text-lg font-bold text-zinc-950">Order Summary</h2>
             <span className="text-xs font-mono font-bold text-zinc-500">{cart.length} unique builds</span>
@@ -358,6 +360,8 @@ export default function CheckoutPage() {
           <p className="text-[11px] text-center text-zinc-400">
             By placing this order, you agree to AquaTerra's live arrival guarantee policies.
           </p>
+            </div>
+          </div>
         </div>
 
       </form>

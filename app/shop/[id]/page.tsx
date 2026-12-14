@@ -305,19 +305,21 @@ export default function ProductDetailPage() {
         </div>
       </div>
 
-      {/* 3-Icon Studio Trust Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-8 border-t border-b border-zinc-100 text-center">
-        <div className="flex items-center justify-center space-x-3 text-zinc-700">
-          <Sprout className="w-5 h-5 text-zinc-800 stroke-[1.5]" />
-          <span className="text-sm font-medium">Sustainable Lab-Grown Flora</span>
-        </div>
-        <div className="flex items-center justify-center space-x-3 text-zinc-700">
-          <Sparkles className="w-5 h-5 text-zinc-800 stroke-[1.5]" />
-          <span className="text-sm font-medium">Handcrafted in Bangalore</span>
-        </div>
-        <div className="flex items-center justify-center space-x-3 text-zinc-700">
-          <ShieldCheck className="w-5 h-5 text-zinc-800 stroke-[1.5]" />
-          <span className="text-sm font-medium">100% Live Arrival Guarantee</span>
+      {/* 3-Icon Studio Trust Strip with Signature Pastel Aura Frame */}
+      <div className="-mx-5 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[24px] p-4 sm:p-4 shadow-2xs">
+        <div className="bg-white rounded-[18px] py-6 px-6 border border-white/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+          <div className="flex items-center justify-center space-x-3 text-zinc-700">
+            <Sprout className="w-5 h-5 text-zinc-800 stroke-[1.5]" />
+            <span className="text-sm font-medium">Sustainable Lab-Grown Flora</span>
+          </div>
+          <div className="flex items-center justify-center space-x-3 text-zinc-700">
+            <Sparkles className="w-5 h-5 text-zinc-800 stroke-[1.5]" />
+            <span className="text-sm font-medium">Handcrafted in Bangalore</span>
+          </div>
+          <div className="flex items-center justify-center space-x-3 text-zinc-700">
+            <ShieldCheck className="w-5 h-5 text-zinc-800 stroke-[1.5]" />
+            <span className="text-sm font-medium">100% Live Arrival Guarantee</span>
+          </div>
         </div>
       </div>
 

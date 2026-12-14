@@ -466,39 +466,51 @@ export default function GuidePage() {
     <div className="min-h-screen bg-white">
       
       {/* ======================================================== */}
-      {/* 1. CLEAN EDITORIAL HEADER + INLINE SEARCH & FILTERS      */}
+      {/* 1. BANNER HERO + INLINE SEARCH (Matching Build Page)     */}
       {/* ======================================================== */}
-      <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-zinc-100">
-          <div className="max-w-2xl space-y-2">
-            <h1 className="text-3xl sm:text-5xl font-semibold text-zinc-950 tracking-tight leading-tight">
-              Care &amp; Studio Guides
-            </h1>
-            <p className="text-sm sm:text-base text-zinc-500 font-normal leading-relaxed">
-              Practical manuals on closed terrarium humidity, tabletop aquascaping, and everyday glass care.
-            </p>
-          </div>
+      <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12">
+        <div className="relative w-full h-[250px] sm:h-[310px] lg:h-[340px] rounded-[28px] overflow-hidden bg-zinc-900">
+          <Image
+            src="/images/banner-owner sitting near a terrerium-2.png"
+            alt="AquaTerra studio care and living glass guides"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" />
 
-          <div className="w-full sm:w-72">
-            {/* Search Input */}
-            <div className="relative">
-              <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search guides..."
-                className="w-full pl-9 pr-8 py-2.5 rounded-full bg-zinc-50 border border-zinc-200/80 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-900 transition-all"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+          <div className="relative z-10 h-full flex flex-col md:flex-row md:items-end justify-between p-6 sm:p-10 lg:p-12 gap-6">
+            <div className="max-w-2xl space-y-2">
+              <h1 className="text-3xl sm:text-5xl font-semibold text-white tracking-tight leading-[1.08]">
+                Care &amp; Studio Guides
+              </h1>
+              <p className="text-sm sm:text-base text-white/80 font-normal leading-relaxed">
+                Practical manuals on closed terrarium humidity, tabletop aquascaping, and everyday glass care.
+              </p>
+            </div>
+
+            <div className="w-full sm:w-72 shrink-0">
+              <div className="relative">
+                <Search className="w-4 h-4 text-white/75 absolute left-4 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search guides..."
+                  className="w-full pl-10 pr-9 py-3 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm text-white placeholder:text-white/70 focus:outline-none focus:bg-white/25 focus:border-white/50 transition-all"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/75 hover:text-white cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -687,22 +699,24 @@ export default function GuidePage() {
       {/* 6. CENTERED STUDIO CONSULTATION CTA                      */}
       {/* ======================================================== */}
       <section className="max-w-[1720px] mx-auto px-5 sm:px-8 lg:px-12 pb-12">
-        <div className="pt-10 border-t border-zinc-100 text-center max-w-xl mx-auto space-y-4">
-          <h3 className="text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
-            Need help with your jar?
-          </h3>
-          <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">
-            Send a photo of your terrarium to our Bangalore studio team for free moisture and lighting advice.
-          </p>
-          <div className="pt-1 flex justify-center">
-            <AnimatedButton
-              href="/contact"
-              variant="dark"
-              className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
-            >
-              <span>Ask a Studio Specialist</span>
-              <ArrowRight className="w-4 h-4" />
-            </AnimatedButton>
+        <div className="-mx-5 sm:mx-0 pastel-aura-canvas rounded-none sm:rounded-[28px] p-4 sm:p-5 shadow-2xs">
+          <div className="bg-white rounded-[22px] py-10 px-6 sm:px-10 border border-white/80 shadow-sm text-center space-y-4">
+            <h3 className="text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
+              Need help with your jar?
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed max-w-xl mx-auto">
+              Send a photo of your terrarium to our Bangalore studio team for free moisture and lighting advice.
+            </p>
+            <div className="pt-1 flex justify-center">
+              <AnimatedButton
+                href="/contact"
+                variant="dark"
+                className="px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold"
+              >
+                <span>Ask a Studio Specialist</span>
+                <ArrowRight className="w-4 h-4" />
+              </AnimatedButton>
+            </div>
           </div>
         </div>
       </section>
